@@ -10,6 +10,27 @@ export function getSystemSettings() {
   for (const r of rows) {
     map[r.key] = r.value;
   }
+  const envFallbackKeys = [
+    'ADMIN_EMAIL',
+    'ADMIN_PHONE',
+    'SMTP_HOST',
+    'SMTP_PORT',
+    'SMTP_USER',
+    'SMTP_PASS',
+    'SMTP_FROM',
+    'TWILIO_ACCOUNT_SID',
+    'TWILIO_AUTH_TOKEN',
+    'TWILIO_PHONE',
+    'RAZORPAY_KEY_ID',
+    'RAZORPAY_KEY_SECRET',
+    'PAYPAL_CLIENT_ID',
+    'WHATSAPP_NUMBER',
+  ];
+  for (const k of envFallbackKeys) {
+    if ((!map[k] || map[k] === 'contact@numerologybangalore.in') && process.env[k]) {
+      map[k] = process.env[k];
+    }
+  }
   return map;
 }
 
@@ -64,85 +85,103 @@ export async function sendRealEmail({ to, subject, text, html }) {
       cleanup({ sent: false, mode: 'LIVE_FAILED', error: 'SMTP connection timed out (15s)' });
     }, 15000);
 
+    let buffer = '';
     const onData = (chunk) => {
-      const response = chunk.toString();
-      const code = response.slice(0, 3);
+      buffer += chunk.toString();
+      const lines = buffer.split(/\r?\n/);
+      buffer = lines.pop() ?? '';
 
-      if (code.startsWith('4') || code.startsWith('5')) {
-        clearTimeout(timer);
-        return cleanup({ sent: false, mode: 'LIVE_FAILED', error: `SMTP server error: ${response.trim()}` });
-      }
+      for (const line of lines) {
+        if (!line) continue;
+        // Wait for final SMTP line (e.g. "250 OK"), skip continuation lines ("250-...")
+        if (line.length >= 4 && line[3] === '-') continue;
+        const code = line.slice(0, 3);
 
-      if (step === 0 && code === '220') {
-        socket.write(`EHLO localhost\r\n`);
-        step = 1;
-      } else if (step === 1 && code === '250') {
-        if (!isTls && port !== 465) {
-          socket.write(`STARTTLS\r\n`);
-          step = 2;
-        } else {
-          startAuth();
-        }
-      } else if (step === 2 && code === '220') {
-        // Upgrade socket to TLS
-        socket.removeAllListeners('data');
-        const tlsSocket = tls.connect({
-          socket,
-          host,
-          rejectUnauthorized: false,
-        });
-
-        socket = tlsSocket;
-        socket.on('data', onData);
-        socket.on('error', (err) => {
+        if (code.startsWith('4') || code.startsWith('5')) {
           clearTimeout(timer);
-          cleanup({ sent: false, mode: 'LIVE_FAILED', error: err.message });
-        });
-
-        isTls = true;
-        socket.write(`EHLO localhost\r\n`);
-        step = 3;
-      } else if (step === 3 && code === '250') {
-        startAuth();
-      } else if (step === 4) {
-        if (authStep === 0 && code === '334') {
-          socket.write(`${Buffer.from(user).toString('base64')}\r\n`);
-          authStep = 1;
-        } else if (authStep === 1 && code === '334') {
-          socket.write(`${Buffer.from(pass).toString('base64')}\r\n`);
-          authStep = 2;
-        } else if (authStep === 2 && code === '235') {
-          const fromAddress = from.includes('<') ? from.match(/<([^>]+)>/)?.[1] || user : from;
-          socket.write(`MAIL FROM:<${fromAddress}>\r\n`);
-          step = 5;
+          return cleanup({ sent: false, mode: 'LIVE_FAILED', error: `SMTP server error: ${line.trim()}` });
         }
-      } else if (step === 5 && code === '250') {
-        socket.write(`RCPT TO:<${to}>\r\n`);
-        step = 6;
-      } else if (step === 6 && code === '250') {
-        socket.write(`DATA\r\n`);
-        step = 7;
-      } else if (step === 7 && code === '354') {
-        const bodyContent = html || text || '';
-        const isHtml = Boolean(html);
-        const mimeMessage = [
-          `From: ${from}`,
-          `To: ${to}`,
-          `Subject: ${subject}`,
-          `Date: ${new Date().toUTCString()}`,
-          `MIME-Version: 1.0`,
-          `Content-Type: ${isHtml ? 'text/html; charset=utf-8' : 'text/plain; charset=utf-8'}`,
-          '',
-          bodyContent,
-          '.\r\n',
-        ].join('\r\n');
 
-        socket.write(mimeMessage);
-        step = 8;
-      } else if (step === 8 && code === '250') {
-        socket.write(`QUIT\r\n`);
-        clearTimeout(timer);
-        cleanup({ sent: true, mode: 'LIVE_DISPATCHED', host, to });
+        if (step === 0 && code === '220') {
+          socket.write(`EHLO localhost\r\n`);
+          step = 1;
+        } else if (step === 1 && code === '250') {
+          if (!isTls && port !== 465) {
+            socket.write(`STARTTLS\r\n`);
+            step = 2;
+          } else {
+            startAuth();
+          }
+        } else if (step === 2 && code === '220') {
+          // Upgrade socket to TLS
+          socket.removeAllListeners('data');
+          buffer = '';
+          const tlsSocket = tls.connect({
+            socket,
+            host,
+            rejectUnauthorized: false,
+          });
+
+          socket = tlsSocket;
+          socket.on('data', onData);
+          socket.on('error', (err) => {
+            clearTimeout(timer);
+            cleanup({ sent: false, mode: 'LIVE_FAILED', error: err.message });
+          });
+
+          isTls = true;
+          socket.write(`EHLO localhost\r\n`);
+          step = 3;
+        } else if (step === 3 && code === '250') {
+          startAuth();
+        } else if (step === 4) {
+          if (authStep === 0 && code === '334') {
+            socket.write(`${Buffer.from(user).toString('base64')}\r\n`);
+            authStep = 1;
+          } else if (authStep === 1 && code === '334') {
+            socket.write(`${Buffer.from(pass).toString('base64')}\r\n`);
+            authStep = 2;
+          } else if (authStep === 2 && code === '235') {
+            const fromAddress = host.includes('gmail.com')
+              ? user
+              : from.includes('<')
+                ? from.match(/<([^>]+)>/)?.[1] || user
+                : from;
+            socket.write(`MAIL FROM:<${fromAddress}>\r\n`);
+            step = 5;
+          }
+        } else if (step === 5 && code === '250') {
+          socket.write(`RCPT TO:<${to}>\r\n`);
+          step = 6;
+        } else if (step === 6 && code === '250') {
+          socket.write(`DATA\r\n`);
+          step = 7;
+        } else if (step === 7 && code === '354') {
+          const bodyContent = html || text || '';
+          const isHtml = Boolean(html);
+          const displayFrom = host.includes('gmail.com')
+            ? `Naganiaka Numerology <${user}>`
+            : from;
+          const mimeMessage = [
+            `From: ${displayFrom}`,
+            `To: ${to}`,
+            `Subject: ${subject}`,
+            `Date: ${new Date().toUTCString()}`,
+            `MIME-Version: 1.0`,
+            `Content-Type: ${isHtml ? 'text/html; charset=utf-8' : 'text/plain; charset=utf-8'}`,
+            '',
+            bodyContent,
+            '.\r\n',
+          ].join('\r\n');
+
+          socket.write(mimeMessage);
+          step = 8;
+        } else if (step === 8 && code === '250') {
+          socket.write(`QUIT\r\n`);
+          clearTimeout(timer);
+          cleanup({ sent: true, mode: 'LIVE_DISPATCHED', host, to });
+          return;
+        }
       }
     };
 
