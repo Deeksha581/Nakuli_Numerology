@@ -156,7 +156,7 @@ export function WhatsAppDeskWidget() {
 
   const buildWhatsAppUrl = () => {
     const text = `Hello Naganiaka, Nakuli Numerology Bengaluru!%0AMy name: ${encodeURIComponent(clientName || 'Visitor')}%0ATopic: ${encodeURIComponent(selectedTopic)}%0AQuestion: ${encodeURIComponent(customMsg || 'I would like to inquire about consultation availability and date alignment.')}%0AWebsite: numerologybangalore.in`;
-    return `https://wa.me/919845027108?text=${text}`;
+    return `https://wa.me/918660085389?text=${text}`;
   };
 
   return (

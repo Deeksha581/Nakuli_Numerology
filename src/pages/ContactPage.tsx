@@ -346,7 +346,7 @@ export function ContactPage() {
 
             <div className="mt-6 flex flex-wrap gap-3">
               <a
-                href="https://wa.me/919845027108?text=Hello%20Naganiaka%2C%20Nakuli%20Numerology%2C%20I%20would%20like%20to%20book%20a%20consultation."
+                href="https://wa.me/918660085389?text=Hello%20Naganiaka%2C%20Nakuli%20Numerology%2C%20I%20would%20like%20to%20book%20a%20consultation."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#15803D] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#166534]"
