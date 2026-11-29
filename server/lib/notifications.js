@@ -272,7 +272,7 @@ export async function dispatchAdminNotifications({
 
   // 2. If client email provided, also send direct booking/enquiry receipt to Client Gmail!
   let clientEmailResult = { sent: false, mode: 'SKIPPED' };
-  if (clientEmail && clientEmail !== adminEmail) {
+  if (clientEmail) {
     clientEmailResult = await sendRealEmail({
       to: clientEmail,
       subject: `Confirmation: ${subject} - Naganiaka, Nakuli Numerology`,
@@ -339,7 +339,7 @@ export async function dispatchAdminNotifications({
 
   // 4. Send SMS to Client if phone number provided
   let clientSmsResult = { sent: false, mode: 'SKIPPED' };
-  if (clientPhone && clientPhone !== adminPhone) {
+  if (clientPhone) {
     clientSmsResult = await sendRealSms({
       to: clientPhone,
       message: `Naganiaka Numerology: We received your ${relatedType.toLowerCase()} (${subject}). We will connect at your scheduled time. Helpline: +919845027108`,
