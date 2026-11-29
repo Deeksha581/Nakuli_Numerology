@@ -30,6 +30,7 @@ export function AdminPage() {
   const [smtpUser, setSmtpUser] = useState('');
   const [smtpPass, setSmtpPass] = useState('');
   const [smtpFrom, setSmtpFrom] = useState('');
+  const [emailWebhookUrl, setEmailWebhookUrl] = useState('');
   const [twilioSid, setTwilioSid] = useState('');
   const [twilioToken, setTwilioToken] = useState('');
   const [twilioPhone, setTwilioPhone] = useState('');
@@ -60,6 +61,7 @@ export function AdminPage() {
         setSmtpUser(res.settings.SMTP_USER || '');
         setSmtpPass(res.settings.SMTP_PASS || '');
         setSmtpFrom(res.settings.SMTP_FROM || '');
+        setEmailWebhookUrl(res.settings.EMAIL_WEBHOOK_URL || '');
         setTwilioSid(res.settings.TWILIO_ACCOUNT_SID || '');
         setTwilioToken(res.settings.TWILIO_AUTH_TOKEN || '');
         setTwilioPhone(res.settings.TWILIO_PHONE_NUMBER || '');
@@ -93,6 +95,7 @@ export function AdminPage() {
         SMTP_USER: smtpUser,
         SMTP_PASS: smtpPass,
         SMTP_FROM: smtpFrom,
+        EMAIL_WEBHOOK_URL: emailWebhookUrl,
         TWILIO_ACCOUNT_SID: twilioSid,
         TWILIO_AUTH_TOKEN: twilioToken,
         TWILIO_PHONE_NUMBER: twilioPhone,
@@ -314,6 +317,18 @@ export function AdminPage() {
                         value={smtpPass}
                         onChange={(e) => setSmtpPass(e.target.value)}
                         placeholder="Enter 16-character App Password"
+                        className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+                      />
+                    </div>
+                    <div className="sm:col-span-3">
+                      <label className="block text-xs font-semibold text-slate-700">
+                        HTTPS Email Relay URL (For Render Free Tier — Google Apps Script Web App)
+                      </label>
+                      <input
+                        type="url"
+                        value={emailWebhookUrl}
+                        onChange={(e) => setEmailWebhookUrl(e.target.value)}
+                        placeholder="https://script.google.com/macros/s/.../exec"
                         className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
                       />
                     </div>

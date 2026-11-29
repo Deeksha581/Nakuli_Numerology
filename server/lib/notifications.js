@@ -12,7 +12,10 @@ export function getSystemSettings() {
   }
   const envFallbackKeys = [
     'ADMIN_EMAIL',
+    'ADMIN_ALERT_EMAIL',
     'ADMIN_PHONE',
+    'ADMIN_ALERT_PHONE',
+    'EMAIL_WEBHOOK_URL',
     'SMTP_HOST',
     'SMTP_PORT',
     'SMTP_USER',
@@ -53,6 +56,39 @@ export function updateSystemSettings(newSettings) {
  */
 export async function sendRealEmail({ to, subject, text, html }) {
   const settings = getSystemSettings();
+  const webhookUrl = (settings.EMAIL_WEBHOOK_URL || '').trim();
+  if (webhookUrl.startsWith('http://') || webhookUrl.startsWith('https://')) {
+    try {
+      const resp = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        redirect: 'follow',
+        body: JSON.stringify({
+          to,
+          subject,
+          text: text || '',
+          html: html || '',
+          brand: BRAND_PROFILE.name,
+        }),
+      });
+      if (resp.ok) {
+        return { sent: true, mode: 'LIVE_DISPATCHED', host: 'https-webhook', to };
+      }
+      const errText = await resp.text().catch(() => '');
+      return {
+        sent: false,
+        mode: 'LIVE_FAILED',
+        error: `HTTPS Email Webhook error (${resp.status}): ${errText.slice(0, 140)}`,
+      };
+    } catch (err) {
+      return {
+        sent: false,
+        mode: 'LIVE_FAILED',
+        error: err?.message || String(err),
+      };
+    }
+  }
+
   const host = settings.SMTP_HOST || 'smtp.gmail.com';
   const port = Number(settings.SMTP_PORT) || 587;
   const user = (settings.SMTP_USER || '').trim();
