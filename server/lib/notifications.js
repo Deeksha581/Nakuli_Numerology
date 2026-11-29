@@ -34,8 +34,8 @@ export async function sendRealEmail({ to, subject, text, html }) {
   const settings = getSystemSettings();
   const host = settings.SMTP_HOST || 'smtp.gmail.com';
   const port = Number(settings.SMTP_PORT) || 587;
-  const user = settings.SMTP_USER || '';
-  const pass = settings.SMTP_PASS || '';
+  const user = (settings.SMTP_USER || '').trim();
+  const pass = (settings.SMTP_PASS || '').replace(/\s+/g, '');
   const from = settings.SMTP_FROM || `Naganiaka Numerology <${user || BRAND_PROFILE.email}>`;
 
   if (!user || !pass) {
