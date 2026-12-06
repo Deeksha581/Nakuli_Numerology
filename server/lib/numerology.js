@@ -277,18 +277,23 @@ export function calculateDateNumbers(dob) {
   }
 
   const mulank = reduceToSingleDigit(day, false);
-  const allDigitsSum = dob
-    .replaceAll('-', '')
-    .split('')
-    .reduce((acc, ch) => acc + Number(ch), 0);
+  const allDigits = dob.replaceAll('-', '').split('').map(Number);
+  const allDigitsSum = allDigits.reduce((acc, ch) => acc + ch, 0);
   const masterOrRoot = reduceToSingleDigit(allDigitsSum, true);
   const lifePath = reduceToSingleDigit(allDigitsSum, false);
+
+  const dayDigits = String(day).split('').join(' + ');
+  const mulankFormula =
+    day > 9 ? `Day ${day} -> ${dayDigits} = ${mulank}` : `Day ${day} = ${mulank}`;
+  const bhagyankFormula = `${allDigits.join(' + ')} = ${allDigitsSum} -> ${lifePath}`;
 
   return {
     mulank,
     bhagyank: lifePath,
     lifePath,
     masterNumber: masterOrRoot > 9 ? masterOrRoot : null,
+    mulankFormula,
+    bhagyankFormula,
   };
 }
 
@@ -381,10 +386,26 @@ export function calculateLoShuGrid(dob) {
   };
 }
 
-export function analyzeNumerologyProfile({ fullName, dob, focusArea }) {
+export function calculateKuaNumber(dob, gender = 'female') {
+  const year = Number(String(dob || '').split('-')[0]);
+  if (!year) return null;
+  const yearSum = reduceToSingleDigit(
+    String(year)
+      .split('')
+      .reduce((a, b) => a + Number(b), 0),
+    false
+  );
+  let kua = gender === 'male' ? 11 - yearSum : yearSum + 4;
+  kua = reduceToSingleDigit(kua, false);
+  if (kua === 5) kua = gender === 'male' ? 2 : 8;
+  return kua;
+}
+
+export function analyzeNumerologyProfile({ fullName, dob, focusArea, gender = 'female' }) {
   const dateNumbers = calculateDateNumbers(dob);
   const nameNumbers = calculateNameNumbers(fullName);
   const loShu = calculateLoShuGrid(dob);
+  const kuaNumber = calculateKuaNumber(dob, gender);
   const lifePathInfo = LIFE_PATHS.find((item) => item.number === dateNumbers.lifePath) || LIFE_PATHS[0];
   const planetaryProfile = PLANETARY_PROFILES[dateNumbers.mulank] || PLANETARY_PROFILES[1];
 
@@ -416,6 +437,7 @@ export function analyzeNumerologyProfile({ fullName, dob, focusArea }) {
     dob,
     ...dateNumbers,
     ...nameNumbers,
+    kuaNumber,
     personalYear,
     loShu,
     planetaryProfile,

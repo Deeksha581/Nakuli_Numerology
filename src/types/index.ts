@@ -38,6 +38,9 @@ export interface NumerologyResult {
   bhagyank: number;
   lifePath: number;
   masterNumber: number | null;
+  mulankFormula?: string;
+  bhagyankFormula?: string;
+  kuaNumber?: number | null;
   pythagoreanTotal: number;
   expressionNumber: number | null;
   chaldeanTotal: number;

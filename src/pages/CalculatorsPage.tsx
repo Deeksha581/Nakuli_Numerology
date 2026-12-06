@@ -34,11 +34,13 @@ export function CalculatorsPage() {
   const [activeTab, setActiveTab] = useState<CalcTab>('birth');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [statusMsg, setStatusMsg] = useState('');
 
   // Tab 1: Birth Date & Lo Shu
   const [fullName, setFullName] = useState('Rohan Sharma');
   const [dob, setDob] = useState('1995-08-15');
   const [focusArea, setFocusArea] = useState('career');
+  const [gender, setGender] = useState<'female' | 'male'>('female');
   const [birthResult, setBirthResult] = useState<NumerologyResult | null>(null);
 
   // Tab 2: Mobile Number
@@ -156,10 +158,11 @@ export function CalculatorsPage() {
   const runCalculation = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setStatusMsg('');
     setLoading(true);
     try {
       if (activeTab === 'birth') {
-        const res = await api.calculateNumerology({ fullName, dob, focusArea });
+        const res = await api.calculateNumerology({ fullName, dob, focusArea, gender });
         setBirthResult(res.result);
         downloadPdfForTab('birth', { birth: res.result });
       } else if (activeTab === 'mobile') {
@@ -184,6 +187,7 @@ export function CalculatorsPage() {
         setCompatResult(res.result);
         downloadPdfForTab('compatibility', { compat: res.result });
       }
+      setStatusMsg('Calculation complete & PDF Report downloaded!');
       setTimeout(() => {
         resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }, 80);
@@ -284,6 +288,19 @@ export function CalculatorsPage() {
                     <option value="marriage">Marriage Compatibility</option>
                     <option value="naming">Personal or Brand Naming</option>
                     <option value="property">Griha Pravesh / Property</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Gender (for Kua Number)
+                  </label>
+                  <select
+                    value={gender}
+                    onChange={(e) => setGender(e.target.value as 'female' | 'male')}
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                  >
+                    <option value="female">Female</option>
+                    <option value="male">Male</option>
                   </select>
                 </div>
               </>
@@ -427,6 +444,11 @@ export function CalculatorsPage() {
               <Sparkles className="h-4 w-4" />
               <span>{loading ? 'Calculating...' : 'Calculate Now'}</span>
             </button>
+            {statusMsg && (
+              <div className="rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800">
+                ✓ {statusMsg}
+              </div>
+            )}
           </div>
         </form>
 
@@ -453,10 +475,16 @@ export function CalculatorsPage() {
                 <div className="rounded-2xl bg-slate-950/70 p-3.5 text-center">
                   <div className="text-[11px] text-slate-400">Mulank (Driver)</div>
                   <div className="mt-1 text-2xl font-bold text-white">{birthResult.mulank}</div>
+                  {birthResult.mulankFormula && (
+                    <div className="mt-0.5 text-[10px] text-[#E6C76B]">{birthResult.mulankFormula}</div>
+                  )}
                 </div>
                 <div className="rounded-2xl bg-slate-950/70 p-3.5 text-center">
                   <div className="text-[11px] text-slate-400">Bhagyank (Destiny)</div>
                   <div className="mt-1 text-2xl font-bold text-white">{birthResult.bhagyank}</div>
+                  {birthResult.bhagyankFormula && (
+                    <div className="mt-0.5 text-[10px] text-[#E6C76B]">{birthResult.bhagyankFormula}</div>
+                  )}
                 </div>
                 <div className="rounded-2xl bg-slate-950/70 p-3.5 text-center">
                   <div className="text-[11px] text-slate-400">Chaldean Name</div>
@@ -471,15 +499,15 @@ export function CalculatorsPage() {
                   </div>
                 </div>
                 <div className="rounded-2xl bg-slate-950/70 p-3.5 text-center">
-                  <div className="text-[11px] text-slate-400">Soul Urge (Vowels)</div>
-                  <div className="mt-1 text-2xl font-bold text-white">
-                    {birthResult.soulUrge ?? '—'}
+                  <div className="text-[11px] text-slate-400">Kua Number</div>
+                  <div className="mt-1 text-2xl font-bold text-[#F3E5AB]">
+                    {birthResult.kuaNumber ?? '—'}
                   </div>
                 </div>
                 <div className="rounded-2xl bg-slate-950/70 p-3.5 text-center">
-                  <div className="text-[11px] text-slate-400">Personality</div>
+                  <div className="text-[11px] text-slate-400">Soul Urge / Personality</div>
                   <div className="mt-1 text-2xl font-bold text-white">
-                    {birthResult.personalityNumber ?? '—'}
+                    {birthResult.soulUrge ?? '—'} / {birthResult.personalityNumber ?? '—'}
                   </div>
                 </div>
               </div>

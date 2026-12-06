@@ -102,8 +102,8 @@ export function createApp() {
 
   app.post('/api/numerology/calculate', (req, res) => {
     try {
-      const { fullName, dob, focusArea } = req.body || {};
-      const result = analyzeNumerologyProfile({ fullName, dob, focusArea });
+      const { fullName, dob, focusArea, gender } = req.body || {};
+      const result = analyzeNumerologyProfile({ fullName, dob, focusArea, gender });
       return res.json({ result });
     } catch (err) {
       return res.status(400).json({ error: err.message });

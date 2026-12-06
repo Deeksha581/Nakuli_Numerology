@@ -54,6 +54,7 @@ export const api = {
     fullName: string;
     dob: string;
     focusArea?: string;
+    gender?: 'male' | 'female';
   }) =>
     request<{ result: NumerologyResult }>('/api/numerology/calculate', {
       method: 'POST',
