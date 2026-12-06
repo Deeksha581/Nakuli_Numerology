@@ -17,7 +17,13 @@ import {
   sendRealSms,
   updateSystemSettings,
 } from './lib/notifications.js';
-import { analyzeNumerologyProfile } from './lib/numerology.js';
+import {
+  analyzeMobileNumber,
+  analyzeNumerologyProfile,
+  analyzeVehicleNumber,
+  calculateCompatibility,
+  calculateRashiFromName,
+} from './lib/numerology.js';
 
 const ADMIN_KEY = process.env.ADMIN_KEY || 'nakuli-admin-2026';
 
@@ -98,6 +104,46 @@ export function createApp() {
     try {
       const { fullName, dob, focusArea } = req.body || {};
       const result = analyzeNumerologyProfile({ fullName, dob, focusArea });
+      return res.json({ result });
+    } catch (err) {
+      return res.status(400).json({ error: err.message });
+    }
+  });
+
+  app.post('/api/numerology/mobile', (req, res) => {
+    try {
+      const { mobileNumber, dob } = req.body || {};
+      const result = analyzeMobileNumber({ mobileNumber, dob });
+      return res.json({ result });
+    } catch (err) {
+      return res.status(400).json({ error: err.message });
+    }
+  });
+
+  app.post('/api/numerology/vehicle', (req, res) => {
+    try {
+      const { vehicleNumber, dob } = req.body || {};
+      const result = analyzeVehicleNumber({ vehicleNumber, dob });
+      return res.json({ result });
+    } catch (err) {
+      return res.status(400).json({ error: err.message });
+    }
+  });
+
+  app.post('/api/numerology/rashi', (req, res) => {
+    try {
+      const { name } = req.body || {};
+      const result = calculateRashiFromName(name);
+      return res.json({ result });
+    } catch (err) {
+      return res.status(400).json({ error: err.message });
+    }
+  });
+
+  app.post('/api/numerology/compatibility', (req, res) => {
+    try {
+      const { person1Name, person1Dob, person2Name, person2Dob } = req.body || {};
+      const result = calculateCompatibility({ person1Name, person1Dob, person2Name, person2Dob });
       return res.json({ result });
     } catch (err) {
       return res.status(400).json({ error: err.message });

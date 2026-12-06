@@ -42,13 +42,91 @@ export interface NumerologyResult {
   expressionNumber: number | null;
   chaldeanTotal: number;
   chaldeanRoot: number | null;
+  soulUrge?: number | null;
+  personalityNumber?: number | null;
   personalYear: number;
+  loShu?: {
+    counts: Record<string, number>;
+    grid: Array<Array<{ number: number; count: number; present: boolean }>>;
+    activePlanes: string[];
+    missingNumbers: number[];
+  };
+  planetaryProfile?: {
+    planet: string;
+    luckyColors: string;
+    luckyDays: string;
+    gemstone: string;
+    rudraksha: string;
+    yantra: string;
+    vibration: string;
+  };
   lifePathProfile: LifePathItem;
   recommendedService: {
     id: string;
     title: string;
     priceInr: number;
     priceUsd: number;
+  };
+}
+
+export interface MobileNumerologyResult {
+  mobileNumber: string;
+  compoundTotal: number;
+  rootNumber: number;
+  planet: string;
+  vibration: string;
+  luckyColors: string;
+  mulank: number | null;
+  bhagyank: number | null;
+  compatibilityStatus: string;
+  compatibilityScore: number;
+}
+
+export interface VehicleNumerologyResult {
+  vehicleNumber: string;
+  compoundTotal: number;
+  rootNumber: number;
+  planet: string;
+  vibration: string;
+  luckyColors: string;
+  mulank: number | null;
+  compatibilityStatus: string;
+  compatibilityScore: number;
+}
+
+export interface RashiNameResult {
+  name: string;
+  rashi: string;
+  lord: string;
+  nakshatra: string;
+  gemstone: string;
+  rudraksha: string;
+  yantra: string;
+  luckyDay: string;
+  chaldeanTotal: number;
+  chaldeanRoot: number | null;
+  expressionNumber: number | null;
+}
+
+export interface CompatibilityResult {
+  score: number;
+  verdict: string;
+  guidance: string;
+  person1: {
+    name: string;
+    dob: string;
+    mulank: number;
+    bhagyank: number;
+    planet: string;
+    chaldeanRoot: number | null;
+  };
+  person2: {
+    name: string;
+    dob: string;
+    mulank: number;
+    bhagyank: number;
+    planet: string;
+    chaldeanRoot: number | null;
   };
 }
 

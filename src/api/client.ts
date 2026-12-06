@@ -1,10 +1,14 @@
 import type {
+  CompatibilityResult,
   GalleryMediaItem,
   LifePathItem,
+  MobileNumerologyResult,
   NumerologyResult,
   PaymentReceipt,
+  RashiNameResult,
   ServiceItem,
   SlotItem,
+  VehicleNumerologyResult,
   VideoMediaItem,
 } from '../types';
 
@@ -52,6 +56,31 @@ export const api = {
     focusArea?: string;
   }) =>
     request<{ result: NumerologyResult }>('/api/numerology/calculate', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  calculateMobileNumerology: (payload: { mobileNumber: string; dob?: string }) =>
+    request<{ result: MobileNumerologyResult }>('/api/numerology/mobile', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  calculateVehicleNumerology: (payload: { vehicleNumber: string; dob?: string }) =>
+    request<{ result: VehicleNumerologyResult }>('/api/numerology/vehicle', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  calculateRashiFromName: (payload: { name: string }) =>
+    request<{ result: RashiNameResult }>('/api/numerology/rashi', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  calculateCompatibility: (payload: {
+    person1Name: string;
+    person1Dob: string;
+    person2Name: string;
+    person2Dob: string;
+  }) =>
+    request<{ result: CompatibilityResult }>('/api/numerology/compatibility', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),

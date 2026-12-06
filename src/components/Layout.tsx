@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About Us' },
   { to: '/services', label: 'Services' },
+  { to: '/calculators', label: 'Calculators' },
   { to: '/why-choose-us', label: 'Why Choose Us' },
   { to: '/blog', label: 'Life Path 1–9' },
   { to: '/media', label: 'Media' },

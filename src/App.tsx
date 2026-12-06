@@ -4,6 +4,7 @@ import { AboutPage } from './pages/AboutPage';
 import { AdminPage } from './pages/AdminPage';
 import { BlogPage } from './pages/BlogPage';
 import { BookingPage } from './pages/BookingPage';
+import { CalculatorsPage } from './pages/CalculatorsPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { MediaPage } from './pages/MediaPage';
@@ -19,6 +20,7 @@ export function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/why-choose-us" element={<WhyChooseUsPage />} />
+          <Route path="/calculators" element={<CalculatorsPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/media" element={<MediaPage />} />
           <Route path="/enquiry" element={<BookingPage />} />

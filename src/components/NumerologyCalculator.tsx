@@ -141,6 +141,56 @@ export function NumerologyCalculator() {
             {result.lifePathProfile.characteristics}
           </p>
 
+          {result.planetaryProfile && (
+            <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-slate-950/70 p-3 text-[11px] sm:grid-cols-4">
+              <div>
+                <span className="text-slate-400">Ruler:</span>{' '}
+                <strong className="text-[#E6C76B]">{result.planetaryProfile.planet}</strong>
+              </div>
+              <div>
+                <span className="text-slate-400">Gemstone:</span>{' '}
+                <strong className="text-white">{result.planetaryProfile.gemstone}</strong>
+              </div>
+              <div>
+                <span className="text-slate-400">Rudraksha:</span>{' '}
+                <strong className="text-white">{result.planetaryProfile.rudraksha}</strong>
+              </div>
+              <div>
+                <span className="text-slate-400">Lucky Day:</span>{' '}
+                <strong className="text-white">{result.planetaryProfile.luckyDays}</strong>
+              </div>
+            </div>
+          )}
+
+          {result.loShu && (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-slate-950/60 p-3">
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#E6C76B]">
+                  Personal Lo Shu 3×3 Grid
+                </div>
+                <div className="mt-1 text-[11px] text-slate-300">
+                  {result.loShu.activePlanes.length > 0
+                    ? `Active: ${result.loShu.activePlanes[0]}`
+                    : `Missing Numbers: ${result.loShu.missingNumbers.join(', ') || 'None'}`}
+                </div>
+              </div>
+              <div className="grid grid-cols-3 gap-1">
+                {result.loShu.grid.flat().map((cell) => (
+                  <div
+                    key={cell.number}
+                    className={`flex h-7 w-7 items-center justify-center rounded-md text-xs font-bold ${
+                      cell.present
+                        ? 'border border-[#C59B27]/60 bg-[#C59B27]/20 text-[#F3E5AB]'
+                        : 'border border-slate-800 bg-slate-900/70 text-slate-600'
+                    }`}
+                  >
+                    {cell.present ? String(cell.number).repeat(Math.min(cell.count, 2)) : cell.number}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-3.5">
             <div className="text-xs text-slate-300">
               Recommended:{' '}
@@ -148,13 +198,21 @@ export function NumerologyCalculator() {
                 {result.recommendedService.title}
               </span>
             </div>
-            <Link
-              to={`/enquiry?service=${result.recommendedService.id}&dob=${result.dob}`}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:bg-[#E6C76B]"
-            >
-              <span>Book This Consultation</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                to="/calculators"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#C59B27]/40 px-3 py-2 text-xs font-semibold text-[#E6C76B] transition hover:bg-[#C59B27]/15"
+              >
+                <span>All 5 Calculators</span>
+              </Link>
+              <Link
+                to={`/enquiry?service=${result.recommendedService.id}&dob=${result.dob}`}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:bg-[#E6C76B]"
+              >
+                <span>Book This Consultation</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
       )}
