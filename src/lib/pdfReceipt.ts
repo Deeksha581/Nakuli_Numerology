@@ -151,6 +151,18 @@ export function downloadReceiptPdf(receipt: PaymentReceipt) {
     'ET',
   ];
 
+  buildAndDownloadPdf(streamLines, `Receipt-${safeRef}-${safeCustomerName.replace(/ /g, '_')}.pdf`);
+}
+
+function escapePdfText(value: string) {
+  return String(value || '')
+    .replace(/[^\x20-\x7E]/g, ' ')
+    .replaceAll('\\', '\\\\')
+    .replaceAll('(', '\\(')
+    .replaceAll(')', '\\)');
+}
+
+function buildAndDownloadPdf(streamLines: string[], fileName: string) {
   const streamContent = streamLines.join('\n');
   const streamLength = streamContent.length;
 
@@ -226,9 +238,92 @@ ${streamLength + 480}
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `Receipt-${safeRef}-${safeCustomerName.replace(/ /g, '_')}.pdf`;
+  a.download = fileName;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+}
+
+export function downloadCalculationReportPdf(report: {
+  title: string;
+  subtitle: string;
+  rows: Array<{ label: string; value: string }>;
+  footerNote?: string;
+  fileName: string;
+}) {
+  const nowStr = escapePdfText(
+    new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+  );
+  const lines: string[] = [
+    'BT',
+    '/F1 18 Tf',
+    '36 785 Td',
+    '(Naganiaka, Nakuli Numerology) Tj',
+    'ET',
+    'BT',
+    '/F2 10 Tf',
+    '36 768 Td',
+    '(Your Trusted Financial & Life Guidance Partner - numerologybangalore.in) Tj',
+    'ET',
+    '0.77 0.61 0.15 RG',
+    '2 w',
+    '36 752 m 559 752 l S',
+    '0 0 0 rg',
+    'BT',
+    '/F1 14 Tf',
+    '36 725 Td',
+    `(${escapePdfText(report.title)}) Tj`,
+    '/F2 10 Tf',
+    '0 -16 Td',
+    `(${escapePdfText(report.subtitle)}) Tj`,
+    '/F2 9 Tf',
+    '0 -14 Td',
+    `(Generated: ${nowStr}) Tj`,
+    'ET',
+  ];
+
+  let y = 665;
+  for (const row of report.rows.slice(0, 14)) {
+    const label = escapePdfText(row.label);
+    const val = escapePdfText(row.value).slice(0, 72);
+    lines.push(
+      '0.96 0.97 0.98 rg',
+      `36 ${y - 8} 523 26 re f`,
+      '0 0 0 rg',
+      'BT',
+      '/F1 10 Tf',
+      `46 ${y} Td`,
+      `(${label}:) Tj`,
+      '/F2 10 Tf',
+      `210 ${y} Td`,
+      `(${val}) Tj`,
+      'ET'
+    );
+    y -= 32;
+  }
+
+  if (report.footerNote) {
+    lines.push(
+      'BT',
+      '/F2 9 Tf',
+      `36 ${Math.max(80, y - 20)} Td`,
+      `(${escapePdfText(report.footerNote).slice(0, 95)}) Tj`,
+      'ET'
+    );
+  }
+
+  lines.push(
+    '0.77 0.61 0.15 RG',
+    '1 w',
+    '36 60 m 559 60 l S',
+    '0 0 0 rg',
+    'BT',
+    '/F2 8 Tf',
+    '36 45 Td',
+    '(Naganiaka, Nakuli Numerology | Indiranagar, Bengaluru | WhatsApp: +91 86600 85389) Tj',
+    'ET'
+  );
+
+  buildAndDownloadPdf(lines, report.fileName);
 }

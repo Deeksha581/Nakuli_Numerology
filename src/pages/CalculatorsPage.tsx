@@ -1,15 +1,17 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Calculator,
   Car,
+  Download,
   Heart,
   Smartphone,
   Sparkles,
   Sun,
 } from 'lucide-react';
 import { api } from '../api/client';
+import { downloadCalculationReportPdf } from '../lib/pdfReceipt';
 import type {
   CompatibilityResult,
   MobileNumerologyResult,
@@ -59,6 +61,97 @@ export function CalculatorsPage() {
   const [person2Name, setPerson2Name] = useState('Ananya');
   const [person2Dob, setPerson2Dob] = useState('1996-09-21');
   const [compatResult, setCompatResult] = useState<CompatibilityResult | null>(null);
+  const resultRef = useRef<HTMLDivElement | null>(null);
+
+  const downloadPdfForTab = (
+    tab: CalcTab,
+    payload: {
+      birth?: NumerologyResult | null;
+      mobile?: MobileNumerologyResult | null;
+      vehicle?: VehicleNumerologyResult | null;
+      rashi?: RashiNameResult | null;
+      compat?: CompatibilityResult | null;
+    }
+  ) => {
+    if (tab === 'birth' && payload.birth) {
+      const r = payload.birth;
+      downloadCalculationReportPdf({
+        title: `Numerology Profile: ${r.fullName}`,
+        subtitle: `DOB: ${r.dob} | Life Path ${r.lifePath} (${r.lifePathProfile.archetype})`,
+        rows: [
+          { label: 'Mulank (Driver)', value: String(r.mulank) },
+          { label: 'Bhagyank (Destiny)', value: String(r.bhagyank) },
+          { label: 'Chaldean Name', value: `${r.chaldeanTotal} (Root ${r.chaldeanRoot ?? '-'})` },
+          { label: 'Pythagorean Expression', value: String(r.expressionNumber ?? '-') },
+          { label: 'Personal Year', value: String(r.personalYear) },
+          { label: 'Ruling Planet', value: r.planetaryProfile?.planet || '-' },
+          { label: 'Gemstone / Rudraksha', value: `${r.planetaryProfile?.gemstone || '-'} / ${r.planetaryProfile?.rudraksha || '-'}` },
+          { label: 'Lucky Colors & Days', value: `${r.planetaryProfile?.luckyColors || '-'} (${r.planetaryProfile?.luckyDays || '-'})` },
+          { label: 'Lo Shu Active Planes', value: r.loShu?.activePlanes.join(', ') || 'Partial Planes' },
+          { label: 'Missing Lo Shu Digits', value: r.loShu?.missingNumbers.join(', ') || 'None' },
+        ],
+        footerNote: r.lifePathProfile.characteristics,
+        fileName: `Numerology-Report-${r.fullName.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`,
+      });
+    } else if (tab === 'mobile' && payload.mobile) {
+      const m = payload.mobile;
+      downloadCalculationReportPdf({
+        title: `Mobile Numerology: ${m.mobileNumber}`,
+        subtitle: m.compatibilityStatus,
+        rows: [
+          { label: 'Compound Total', value: String(m.compoundTotal) },
+          { label: 'Root Number', value: String(m.rootNumber) },
+          { label: 'Compatibility Score', value: `${m.compatibilityScore}%` },
+          { label: 'Planetary Ruler', value: m.planet },
+          { label: 'Harmonizing Colors', value: m.luckyColors },
+        ],
+        footerNote: m.vibration,
+        fileName: `Mobile-Numerology-${m.mobileNumber}.pdf`,
+      });
+    } else if (tab === 'vehicle' && payload.vehicle) {
+      const v = payload.vehicle;
+      downloadCalculationReportPdf({
+        title: `Vehicle Numerology: ${v.vehicleNumber}`,
+        subtitle: v.compatibilityStatus,
+        rows: [
+          { label: 'Chaldean + Digit Sum', value: String(v.compoundTotal) },
+          { label: 'Vehicle Root Number', value: String(v.rootNumber) },
+          { label: 'Safety Harmony Score', value: `${v.compatibilityScore}%` },
+          { label: 'Ruling Planet', value: v.planet },
+        ],
+        footerNote: v.vibration,
+        fileName: `Vehicle-Numerology-${v.vehicleNumber}.pdf`,
+      });
+    } else if (tab === 'rashi' && payload.rashi) {
+      const r = payload.rashi;
+      downloadCalculationReportPdf({
+        title: `Vedic Rashi & Nakshatra: ${r.name}`,
+        subtitle: `${r.rashi} (Lord: ${r.lord})`,
+        rows: [
+          { label: 'Nakshatra', value: r.nakshatra },
+          { label: 'Gemstone', value: r.gemstone },
+          { label: 'Rudraksha', value: r.rudraksha },
+          { label: 'Yantra', value: r.yantra },
+          { label: 'Auspicious Day', value: r.luckyDay },
+          { label: 'Chaldean / Expression', value: `${r.chaldeanTotal} (${r.chaldeanRoot ?? '-'}) / ${r.expressionNumber ?? '-'}` },
+        ],
+        fileName: `Rashi-Report-${r.name.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`,
+      });
+    } else if (tab === 'compatibility' && payload.compat) {
+      const c = payload.compat;
+      downloadCalculationReportPdf({
+        title: `Compatibility Match: ${c.person1.name} & ${c.person2.name}`,
+        subtitle: `${c.verdict} (${c.score}%)`,
+        rows: [
+          { label: c.person1.name, value: `DOB ${c.person1.dob} | Mulank ${c.person1.mulank} | Bhagyank ${c.person1.bhagyank}` },
+          { label: c.person2.name, value: `DOB ${c.person2.dob} | Mulank ${c.person2.mulank} | Bhagyank ${c.person2.bhagyank}` },
+          { label: 'Overall Score', value: `${c.score}% (${c.verdict})` },
+        ],
+        footerNote: c.guidance,
+        fileName: `Compatibility-${c.person1.name}-${c.person2.name}.pdf`.replace(/[^a-zA-Z0-9.-]/g, '_'),
+      });
+    }
+  };
 
   const runCalculation = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,15 +161,19 @@ export function CalculatorsPage() {
       if (activeTab === 'birth') {
         const res = await api.calculateNumerology({ fullName, dob, focusArea });
         setBirthResult(res.result);
+        downloadPdfForTab('birth', { birth: res.result });
       } else if (activeTab === 'mobile') {
         const res = await api.calculateMobileNumerology({ mobileNumber, dob: mobileDob });
         setMobileResult(res.result);
+        downloadPdfForTab('mobile', { mobile: res.result });
       } else if (activeTab === 'vehicle') {
         const res = await api.calculateVehicleNumerology({ vehicleNumber, dob: vehicleDob });
         setVehicleResult(res.result);
+        downloadPdfForTab('vehicle', { vehicle: res.result });
       } else if (activeTab === 'rashi') {
         const res = await api.calculateRashiFromName({ name: rashiName });
         setRashiResult(res.result);
+        downloadPdfForTab('rashi', { rashi: res.result });
       } else if (activeTab === 'compatibility') {
         const res = await api.calculateCompatibility({
           person1Name,
@@ -85,7 +182,11 @@ export function CalculatorsPage() {
           person2Dob,
         });
         setCompatResult(res.result);
+        downloadPdfForTab('compatibility', { compat: res.result });
       }
+      setTimeout(() => {
+        resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 80);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to calculate.');
     } finally {
@@ -330,7 +431,10 @@ export function CalculatorsPage() {
         </form>
 
         {/* Results Panel */}
-        <div className="glass-panel rounded-3xl p-6 text-white sm:p-8 lg:col-span-7">
+        <div
+          ref={resultRef}
+          className="glass-panel rounded-3xl p-6 text-white sm:p-8 lg:col-span-7"
+        >
           {activeTab === 'birth' && birthResult && (
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
@@ -633,13 +737,37 @@ export function CalculatorsPage() {
             <span className="text-xs text-slate-300">
               Want a detailed 1-on-1 remedy &amp; date-correction consultation?
             </span>
-            <Link
-              to="/enquiry"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#C59B27] px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-[#E6C76B]"
-            >
-              <span>Book Consultation</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-2">
+              {((activeTab === 'birth' && birthResult) ||
+                (activeTab === 'mobile' && mobileResult) ||
+                (activeTab === 'vehicle' && vehicleResult) ||
+                (activeTab === 'rashi' && rashiResult) ||
+                (activeTab === 'compatibility' && compatResult)) && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    downloadPdfForTab(activeTab, {
+                      birth: birthResult,
+                      mobile: mobileResult,
+                      vehicle: vehicleResult,
+                      rashi: rashiResult,
+                      compat: compatResult,
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#C59B27]/60 bg-slate-900 px-4 py-2 text-xs font-bold text-[#E6C76B] transition hover:bg-[#C59B27]/15"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Download PDF Report</span>
+                </button>
+              )}
+              <Link
+                to="/enquiry"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#C59B27] px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-[#E6C76B]"
+              >
+                <span>Book Consultation</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>
