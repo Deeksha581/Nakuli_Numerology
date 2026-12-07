@@ -1,4 +1,4 @@
-import type { PaymentReceipt } from '../types';
+﻿import type { PaymentReceipt } from '../types';
 
 /**
  * Generates an authentic raw binary PDF (%PDF-1.4) in memory without external dependencies.
@@ -21,7 +21,7 @@ export function downloadReceiptPdf(receipt: PaymentReceipt) {
     'BT',
     '/F1 20 Tf',
     '36 750 Td',
-    '(Naganiaka, Nakuli Numerology) Tj',
+    '(Nagaika, Nakuli Numerology) Tj',
     'ET',
     'BT',
     '/F2 10 Tf',
@@ -147,7 +147,7 @@ export function downloadReceiptPdf(receipt: PaymentReceipt) {
     'BT',
     '/F2 8 Tf',
     '140 180 Td',
-    '(This is an official computer-generated receipt from Naganiaka, Nakuli Numerology - numerologybangalore.in) Tj',
+    '(This is an official computer-generated receipt from Nagaika, Nakuli Numerology - numerologybangalore.in) Tj',
     'ET',
   ];
 
@@ -259,7 +259,7 @@ export function downloadCalculationReportPdf(report: {
     'BT',
     '/F1 18 Tf',
     '36 785 Td',
-    '(Naganiaka, Nakuli Numerology) Tj',
+    '(Nagaika, Nakuli Numerology) Tj',
     'ET',
     'BT',
     '/F2 10 Tf',
@@ -321,7 +321,7 @@ export function downloadCalculationReportPdf(report: {
     'BT',
     '/F2 8 Tf',
     '36 45 Td',
-    '(Naganiaka, Nakuli Numerology | Indiranagar, Bengaluru | WhatsApp: +91 86600 85389) Tj',
+    '(Nagaika, Nakuli Numerology | Indiranagar, Bengaluru | WhatsApp: +91 86600 85389) Tj',
     'ET'
   );
 

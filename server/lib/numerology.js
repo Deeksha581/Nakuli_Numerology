@@ -423,7 +423,8 @@ export function analyzeNumerologyProfile({ fullName, dob, focusArea, gender = 'f
   const recommendedService =
     SERVICES.find((s) => s.id === targetServiceId) || SERVICES[0];
 
-  const currentYearDigits = String(new Date().getFullYear())
+  const now = new Date();
+  const currentYearDigits = String(now.getFullYear())
     .split('')
     .reduce((a, b) => a + Number(b), 0);
   const [, monthStr, dayStr] = dob.split('-');
@@ -431,6 +432,8 @@ export function analyzeNumerologyProfile({ fullName, dob, focusArea, gender = 'f
     Number(dayStr) + Number(monthStr) + currentYearDigits,
     false
   );
+  const personalMonth = reduceToSingleDigit(personalYear + (now.getMonth() + 1), false);
+  const personalDay = reduceToSingleDigit(personalMonth + now.getDate(), false);
 
   return {
     fullName: fullName?.trim() || 'Guest Seeker',
@@ -439,6 +442,8 @@ export function analyzeNumerologyProfile({ fullName, dob, focusArea, gender = 'f
     ...nameNumbers,
     kuaNumber,
     personalYear,
+    personalMonth,
+    personalDay,
     loShu,
     planetaryProfile,
     lifePathProfile: lifePathInfo,
@@ -610,9 +615,18 @@ export function calculateCompatibility({ person1Name, person1Dob, person2Name, p
         ? 'Balanced & Workable Match'
         : 'Requires Kundli & Communication Guidance';
 
+  const p1LoShu = calculateLoShuGrid(person1Dob);
+  const p2LoShu = calculateLoShuGrid(person2Dob);
+  const p1FilledByP2 = p1LoShu.missingNumbers.filter((n) => p2LoShu.counts[n] > 0);
+  const p2FilledByP1 = p2LoShu.missingNumbers.filter((n) => p1LoShu.counts[n] > 0);
+
   return {
     score,
     verdict,
+    p1LoShu,
+    p2LoShu,
+    p1FilledByP2,
+    p2FilledByP1,
     person1: {
       name: person1Name?.trim() || 'Partner 1',
       dob: person1Dob,
@@ -633,5 +647,58 @@ export function calculateCompatibility({ person1Name, person1Dob, person2Name, p
       score >= 82
         ? 'Your Driver (Mulank) and Destiny (Bhagyank) rulers support mutual growth, shared values, and financial stability.'
         : 'A full Birth Chart & Kundli Matching consultation is recommended to harmonize differing planetary rhythms.',
+  };
+}
+
+export function analyzeBusinessOrHouse({ input, category = 'business', dob }) {
+  const cleaned = String(input || '')
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '');
+  if (!cleaned) {
+    throw new Error('Please enter a Business Name, Brand Name, House Number, or Signature.');
+  }
+
+  let chaldeanTotal = 0;
+  let pythagoreanTotal = 0;
+  for (const ch of cleaned) {
+    if (/\d/.test(ch)) {
+      chaldeanTotal += Number(ch);
+      pythagoreanTotal += Number(ch);
+    } else {
+      chaldeanTotal += CHALDEAN_MAP[ch] || 0;
+      pythagoreanTotal += PYTHAGOREAN_MAP[ch] || 0;
+    }
+  }
+
+  const rootNumber = reduceToSingleDigit(chaldeanTotal, false);
+  const pythagoreanRoot = reduceToSingleDigit(pythagoreanTotal, false);
+  const planetInfo = PLANETARY_PROFILES[rootNumber] || PLANETARY_PROFILES[1];
+
+  let compatibilityStatus = 'Balanced Resonance';
+  let compatibilityScore = 80;
+  if (dob && /^\d{4}-\d{2}-\d{2}$/.test(dob)) {
+    const { mulank } = calculateDateNumbers(dob);
+    const ownerPlanet = PLANETARY_PROFILES[mulank];
+    if (ownerPlanet?.friendly.includes(rootNumber)) {
+      compatibilityStatus = 'Highly Prosperous & Aligned';
+      compatibilityScore = 95;
+    } else if (ownerPlanet?.avoid.includes(rootNumber)) {
+      compatibilityStatus = 'Spelling / Digit Calibration Suggested';
+      compatibilityScore = 58;
+    }
+  }
+
+  return {
+    input: String(input).trim(),
+    category,
+    chaldeanTotal,
+    rootNumber,
+    pythagoreanTotal,
+    pythagoreanRoot,
+    planet: planetInfo.planet,
+    vibration: planetInfo.vibration,
+    luckyColors: planetInfo.luckyColors,
+    compatibilityStatus,
+    compatibilityScore,
   };
 }

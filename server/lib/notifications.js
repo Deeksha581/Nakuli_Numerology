@@ -1,4 +1,4 @@
-import net from 'node:net';
+﻿import net from 'node:net';
 import tls from 'node:tls';
 import { BRAND_PROFILE } from '../data/catalog.js';
 import { getDb } from '../db.js';
@@ -93,7 +93,7 @@ export async function sendRealEmail({ to, subject, text, html }) {
   const port = Number(settings.SMTP_PORT) || 587;
   const user = (settings.SMTP_USER || '').trim();
   const pass = (settings.SMTP_PASS || '').replace(/\s+/g, '');
-  const from = settings.SMTP_FROM || `Naganiaka Numerology <${user || BRAND_PROFILE.email}>`;
+  const from = settings.SMTP_FROM || `Nagaika Numerology <${user || BRAND_PROFILE.email}>`;
 
   if (!user || !pass) {
     return {
@@ -196,7 +196,7 @@ export async function sendRealEmail({ to, subject, text, html }) {
           const bodyContent = html || text || '';
           const isHtml = Boolean(html);
           const displayFrom = host.includes('gmail.com')
-            ? `Naganiaka Numerology <${user}>`
+            ? `Nagaika Numerology <${user}>`
             : from;
           const mimeMessage = [
             `From: ${displayFrom}`,
@@ -313,11 +313,11 @@ export async function dispatchAdminNotifications({
   // 1. Send Email to Admin
   const adminEmailResult = await sendRealEmail({
     to: adminEmail,
-    subject: `[Naganiaka Admin Alert] ${subject}`,
+    subject: `[Nagaika Admin Alert] ${subject}`,
     text: `Hello Admin,\n\n${summary}\n\nTimestamp: ${now}\nPlatform: ${BRAND_PROFILE.primaryDomain}`,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #C59B27; border-radius: 12px; background: #0F172A; color: #FAF8F5;">
-        <h2 style="color: #E6C76B; margin-top: 0;">Naganiaka, Nakuli Numerology</h2>
+        <h2 style="color: #E6C76B; margin-top: 0;">Nagaika, Nakuli Numerology</h2>
         <p style="font-size: 14px; color: #CBD5E1;">New Notification Alert</p>
         <div style="background: #1E293B; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #C59B27;">
           <h3 style="margin: 0 0 10px 0; color: #FAF8F5;">${subject}</h3>
@@ -350,13 +350,13 @@ export async function dispatchAdminNotifications({
   if (clientEmail) {
     clientEmailResult = await sendRealEmail({
       to: clientEmail,
-      subject: `Confirmation: ${subject} - Naganiaka, Nakuli Numerology`,
-      text: `Hello ${clientName || 'Valued Client'},\n\nThank you for reaching out to Naganiaka, Nakuli Numerology (numerologybangalore.in).\n\n${summary}\n\nOur specialized numerology consultant will connect with you at your designated slot.\n\nWarm regards,\nNaganiaka, Nakuli Numerology Desk\nPhone: +91 98450 27108\nEmail: contact@numerologybangalore.in`,
+      subject: `Confirmation: ${subject} - Nagaika, Nakuli Numerology`,
+      text: `Hello ${clientName || 'Valued Client'},\n\nThank you for reaching out to Nagaika, Nakuli Numerology (numerologybangalore.in).\n\n${summary}\n\nOur specialized numerology consultant will connect with you at your designated slot.\n\nWarm regards,\nNagaika, Nakuli Numerology Desk\nPhone: +91 98450 27108\nEmail: contact@numerologybangalore.in`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #E2E8F0; border-radius: 16px; background: #FAF8F5; color: #0F172A;">
           <div style="text-align: center; border-bottom: 2px solid #C59B27; padding-bottom: 16px; margin-bottom: 20px;">
-            <h2 style="margin: 0; color: #0F172A; font-family: Georgia, serif;">Naganiaka, Nakuli Numerology</h2>
-            <p style="margin: 4px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #8F6B12;">Your Trusted Financial Guidance Partner • numerologybangalore.in</p>
+            <h2 style="margin: 0; color: #0F172A; font-family: Georgia, serif;">Nagaika, Nakuli Numerology</h2>
+            <p style="margin: 4px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #8F6B12;">Your Trusted Financial Guidance Partner â€¢ numerologybangalore.in</p>
           </div>
           <p style="font-size: 15px;">Dear <strong>${clientName || 'Seeker'}</strong>,</p>
           <p style="font-size: 14px; line-height: 1.6; color: #334155;">We have received your booking and details:</p>
@@ -365,7 +365,7 @@ export async function dispatchAdminNotifications({
           </div>
           <p style="font-size: 13px; color: #475569;">You can print or download your verified official PDF receipt from the booking confirmation page at any time.</p>
           <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #CBD5E1; font-size: 12px; color: #64748B;">
-            <strong>Naganiaka, Nakuli Numerology Bengaluru Studio</strong><br />
+            <strong>Nagaika, Nakuli Numerology Bengaluru Studio</strong><br />
             Level 3, Vishwakarma Prestige, 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038<br />
             Direct Helpline: +91 98450 27108 | Email: contact@numerologybangalore.in
           </div>
@@ -393,7 +393,7 @@ export async function dispatchAdminNotifications({
   // 3. Send SMS to Admin
   const adminSmsResult = await sendRealSms({
     to: adminPhone,
-    message: `[Naganiaka Alert] ${subject}. ${summary.slice(0, 100)}`,
+    message: `[Nagaika Alert] ${subject}. ${summary.slice(0, 100)}`,
   });
 
   db.prepare(`
@@ -417,7 +417,7 @@ export async function dispatchAdminNotifications({
   if (clientPhone) {
     clientSmsResult = await sendRealSms({
       to: clientPhone,
-      message: `Naganiaka Numerology: We received your ${relatedType.toLowerCase()} (${subject}). We will connect at your scheduled time. Helpline: +919845027108`,
+      message: `Nagaika Numerology: We received your ${relatedType.toLowerCase()} (${subject}). We will connect at your scheduled time. Helpline: +919845027108`,
     });
 
     db.prepare(`

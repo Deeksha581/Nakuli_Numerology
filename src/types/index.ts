@@ -48,6 +48,8 @@ export interface NumerologyResult {
   soulUrge?: number | null;
   personalityNumber?: number | null;
   personalYear: number;
+  personalMonth?: number;
+  personalDay?: number;
   loShu?: {
     counts: Record<string, number>;
     grid: Array<Array<{ number: number; count: number; present: boolean }>>;
@@ -115,6 +117,14 @@ export interface CompatibilityResult {
   score: number;
   verdict: string;
   guidance: string;
+  p1FilledByP2?: number[];
+  p2FilledByP1?: number[];
+  p1LoShu?: {
+    grid: Array<Array<{ number: number; count: number; present: boolean }>>;
+  };
+  p2LoShu?: {
+    grid: Array<Array<{ number: number; count: number; present: boolean }>>;
+  };
   person1: {
     name: string;
     dob: string;
@@ -131,6 +141,20 @@ export interface CompatibilityResult {
     planet: string;
     chaldeanRoot: number | null;
   };
+}
+
+export interface BusinessHouseResult {
+  input: string;
+  category: string;
+  chaldeanTotal: number;
+  rootNumber: number;
+  pythagoreanTotal: number;
+  pythagoreanRoot: number;
+  planet: string;
+  vibration: string;
+  luckyColors: string;
+  compatibilityStatus: string;
+  compatibilityScore: number;
 }
 
 export interface VideoMediaItem {

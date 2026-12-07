@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
@@ -128,18 +128,18 @@ export function getDb() {
     insertSetting.run('SMTP_USER', process.env.SMTP_USER || '', now);
     insertSetting.run('SMTP_PASS', process.env.SMTP_PASS || '', now);
     insertSetting.run('SMTP_SECURE', process.env.SMTP_SECURE || 'false', now);
-    insertSetting.run('SMTP_FROM', process.env.SMTP_FROM || 'Naganiaka Numerology <notifications@numerologybangalore.in>', now);
+    insertSetting.run('SMTP_FROM', process.env.SMTP_FROM || 'Nagaika Numerology <notifications@numerologybangalore.in>', now);
     insertSetting.run('SMS_PROVIDER', process.env.SMS_PROVIDER || 'twilio', now);
     insertSetting.run('TWILIO_ACCOUNT_SID', process.env.TWILIO_ACCOUNT_SID || '', now);
     insertSetting.run('TWILIO_AUTH_TOKEN', process.env.TWILIO_AUTH_TOKEN || '', now);
     insertSetting.run('TWILIO_PHONE_NUMBER', process.env.TWILIO_PHONE_NUMBER || '', now);
-    insertSetting.run('RAZORPAY_KEY_ID', process.env.RAZORPAY_KEY_ID || 'rzp_test_NaganiakaDemo', now);
+    insertSetting.run('RAZORPAY_KEY_ID', process.env.RAZORPAY_KEY_ID || 'rzp_test_NagaikaDemo', now);
     insertSetting.run('RAZORPAY_KEY_SECRET', process.env.RAZORPAY_KEY_SECRET || '', now);
     insertSetting.run('PAYPAL_CLIENT_ID', process.env.PAYPAL_CLIENT_ID || 'sb', now);
     insertSetting.run('WHATSAPP_NUMBER', process.env.WHATSAPP_NUMBER || '919845027108', now);
-    insertSetting.run('INSTAGRAM_URL', 'https://www.instagram.com/naganiaka_nakuli_numerology/', now);
-    insertSetting.run('LINKEDIN_URL', 'https://www.linkedin.com/company/naganiaka-nakuli-numerology/', now);
-    insertSetting.run('YOUTUBE_URL', 'https://www.youtube.com/@NaganiakaNakuliNumerology', now);
+    insertSetting.run('INSTAGRAM_URL', 'https://www.instagram.com/Nagaika_nakuli_numerology/', now);
+    insertSetting.run('LINKEDIN_URL', 'https://www.linkedin.com/company/Nagaika-nakuli-numerology/', now);
+    insertSetting.run('YOUTUBE_URL', 'https://www.youtube.com/@NagaikaNakuliNumerology', now);
   }
 
   dbInstance = db;

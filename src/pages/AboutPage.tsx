@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { Award, Building2, Compass, Globe, Target } from 'lucide-react';
 
 export function AboutPage() {
@@ -10,7 +10,7 @@ export function AboutPage() {
           About Our Consultancy
         </span>
         <h1 className="font-display mt-2 text-4xl font-bold text-white sm:text-5xl">
-          Naganiaka, Nakuli Numerology
+          Nagaika, Nakuli Numerology
         </h1>
         <p className="mt-4 text-base leading-relaxed text-slate-300">
           Founded in Bengaluru with a mission to make classical numerological wisdom practical,
@@ -28,7 +28,7 @@ export function AboutPage() {
           </div>
           <h2 className="font-display mt-4 text-2xl font-bold text-slate-950">Our Mission</h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            To bridge ancient number symbolism with contemporary decision-making—helping clients
+            To bridge ancient number symbolism with contemporary decision-makingâ€”helping clients
             navigate career milestones, educational choices, financial planning, marriage
             compatibility, and business growth without fear or ambiguity.
           </p>
@@ -40,8 +40,8 @@ export function AboutPage() {
           </div>
           <h2 className="font-display mt-4 text-2xl font-bold text-slate-950">Our Vision</h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            To serve as India’s most trusted numerology consultancy platform across both B2C and B2B
-            verticals—combining compassionate community outreach (free sessions for people in need)
+            To serve as Indiaâ€™s most trusted numerology consultancy platform across both B2C and B2B
+            verticalsâ€”combining compassionate community outreach (free sessions for people in need)
             with enterprise-grade naming and timing advisory.
           </p>
         </div>
@@ -61,7 +61,7 @@ export function AboutPage() {
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
               Whether you are a graduate selecting a career track, a family evaluating Kundli &amp;
               Griha Pravesh dates, or a corporate team evaluating brand names, financial cycles, and
-              key leadership synergy—our analytical process delivers actionable clarity.
+              key leadership synergyâ€”our analytical process delivers actionable clarity.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -101,12 +101,12 @@ export function AboutPage() {
             <div className="text-xs font-semibold text-slate-500">Primary Brand &amp; Domain</div>
             <div className="mt-1 font-bold text-slate-950">numerologybangalore.in</div>
             <p className="mt-1.5 text-xs text-slate-600">
-              Primary Indian (.in) corporate identity for Naganiaka, Nakuli Numerology.
+              Primary Indian (.in) corporate identity for Nagaika, Nakuli Numerology.
             </p>
           </div>
           <div className="rounded-2xl bg-[#FAF8F5] p-5">
             <div className="text-xs font-semibold text-slate-500">Expansion Extensions</div>
-            <div className="mt-1 font-bold text-slate-950">.co.in • .com • .co</div>
+            <div className="mt-1 font-bold text-slate-950">.co.in â€¢ .com â€¢ .co</div>
             <p className="mt-1.5 text-xs text-slate-600">
               Supporting future domestic and international digital expansion cleanly without hyphens.
             </p>
@@ -115,7 +115,7 @@ export function AboutPage() {
             <div className="text-xs font-semibold text-slate-500">Online Training &amp; Content</div>
             <div className="mt-1 font-bold text-slate-950">Educational Numerology</div>
             <p className="mt-1.5 text-xs text-slate-600">
-              Structured Life Path 1–9 guides, webinars, and consultative workshops.
+              Structured Life Path 1â€“9 guides, webinars, and consultative workshops.
             </p>
           </div>
         </div>

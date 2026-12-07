@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import {
   CheckCircle2,
   Clock,
@@ -112,7 +112,7 @@ export function ContactPage() {
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
       <div className="max-w-3xl">
         <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#E6C76B]">
-          Reach Naganiaka, Nakuli Numerology
+          Reach Nagaika, Nakuli Numerology
         </span>
         <h1 className="font-display mt-2 text-4xl font-bold text-white sm:text-5xl">
           Contact Us &amp; Bengaluru Studio
@@ -200,7 +200,7 @@ export function ContactPage() {
                   disabled={phone.replace(/\D/g, '').length < 8}
                   className="rounded-xl border border-[#C59B27] bg-[#FAF8F5] px-4 py-2.5 text-xs font-bold text-[#8F6B12] transition hover:bg-[#C59B27] hover:text-slate-950 disabled:opacity-50"
                 >
-                  {otpVerified ? 'OTP Verified ✓' : 'Send OTP'}
+                  {otpVerified ? 'OTP Verified âœ“' : 'Send OTP'}
                 </button>
               </div>
 
@@ -338,7 +338,7 @@ export function ContactPage() {
               <div className="flex items-start gap-3">
                 <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#E6C76B]" />
                 <div>
-                  <div>Mon – Sat: 9:30 AM – 7:30 PM IST</div>
+                  <div>Mon â€“ Sat: 9:30 AM â€“ 7:30 PM IST</div>
                   <div className="text-xs text-slate-400">Sun: By Prior Appointment</div>
                 </div>
               </div>
@@ -346,7 +346,7 @@ export function ContactPage() {
 
             <div className="mt-6 flex flex-wrap gap-3">
               <a
-                href="https://wa.me/918660085389?text=Hello%20Naganiaka%2C%20Nakuli%20Numerology%2C%20I%20would%20like%20to%20book%20a%20consultation."
+                href="https://wa.me/918660085389?text=Hello%20Nagaika%2C%20Nakuli%20Numerology%2C%20I%20would%20like%20to%20book%20a%20consultation."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#15803D] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#166534]"
@@ -371,13 +371,13 @@ export function ContactPage() {
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900">
                 <MapPin className="h-4 w-4 text-[#8F6B12]" />
-                Indiranagar, Bengaluru • Pin Marker
+                Indiranagar, Bengaluru â€¢ Pin Marker
               </span>
-              <span className="text-[11px] text-slate-500">12.9716° N, 77.6412° E</span>
+              <span className="text-[11px] text-slate-500">12.9716Â° N, 77.6412Â° E</span>
             </div>
             <div className="relative h-64 w-full bg-slate-100">
               <iframe
-                title="Naganiaka Nakuli Numerology Office Location Map"
+                title="Nagaika Nakuli Numerology Office Location Map"
                 src="https://maps.google.com/maps?q=100%20Feet%20Road,%20Indiranagar,%20Bengaluru&t=&z=14&ie=UTF8&iwloc=&output=embed"
                 loading="lazy"
                 className="h-full w-full border-0 grayscale-[20%] contrast-[1.05]"

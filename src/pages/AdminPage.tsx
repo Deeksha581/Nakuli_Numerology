@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import {
   Bell,
   Bot,
@@ -65,7 +65,7 @@ export function AdminPage() {
         setTwilioSid(res.settings.TWILIO_ACCOUNT_SID || '');
         setTwilioToken(res.settings.TWILIO_AUTH_TOKEN || '');
         setTwilioPhone(res.settings.TWILIO_PHONE_NUMBER || '');
-        setRazorpayKeyId(res.settings.RAZORPAY_KEY_ID || 'rzp_test_NaganiakaDemo');
+        setRazorpayKeyId(res.settings.RAZORPAY_KEY_ID || 'rzp_test_NagaikaDemo');
         setRazorpaySecret(res.settings.RAZORPAY_KEY_SECRET || '');
         setPaypalClientId(res.settings.PAYPAL_CLIENT_ID || 'sb');
         setWhatsappNumber(res.settings.WHATSAPP_NUMBER || '919845027108');
@@ -296,7 +296,7 @@ export function AdminPage() {
                         type="text"
                         value={smtpFrom}
                         onChange={(e) => setSmtpFrom(e.target.value)}
-                        placeholder="Naganiaka Numerology <no-reply@...>"
+                        placeholder="Nagaika Numerology <no-reply@...>"
                         className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
                       />
                     </div>
@@ -322,7 +322,7 @@ export function AdminPage() {
                     </div>
                     <div className="sm:col-span-3">
                       <label className="block text-xs font-semibold text-slate-700">
-                        HTTPS Email Relay URL (For Render Free Tier — Google Apps Script Web App)
+                        HTTPS Email Relay URL (For Render Free Tier â€” Google Apps Script Web App)
                       </label>
                       <input
                         type="url"
@@ -458,7 +458,7 @@ export function AdminPage() {
 
                 {testEmailResult && (
                   <div className={`rounded-xl p-3 text-xs border ${testEmailResult.sent ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'}`}>
-                    <strong>Status: {testEmailResult.mode}</strong> — {testEmailResult.sent ? 'Test email successfully dispatched to mailbox!' : testEmailResult.error}
+                    <strong>Status: {testEmailResult.mode}</strong> â€” {testEmailResult.sent ? 'Test email successfully dispatched to mailbox!' : testEmailResult.error}
                   </div>
                 )}
               </form>
@@ -491,13 +491,13 @@ export function AdminPage() {
                               {String(row.full_name)}
                             </div>
                             <div className="text-slate-500">
-                              {String(row.email)} • {String(row.phone)}
+                              {String(row.email)} â€¢ {String(row.phone)}
                             </div>
                           </td>
                           <td className="py-2.5 pr-4 font-medium">{String(row.client_type)}</td>
                           <td className="py-2.5 pr-4">{String(row.service_category)}</td>
                           <td className="py-2.5 pr-4">
-                            {row.otp_verified ? 'Verified ✓' : 'Optional/Skipped'}
+                            {row.otp_verified ? 'Verified âœ“' : 'Optional/Skipped'}
                           </td>
                           <td className="py-2.5 pr-4">
                             <select
@@ -538,12 +538,12 @@ export function AdminPage() {
                       >
                         <div className="flex items-center justify-between font-bold text-slate-950">
                           <span>
-                            {String(b.reference_code)} — {String(b.service_title)}
+                            {String(b.reference_code)} â€” {String(b.service_title)}
                           </span>
                           <span className="text-emerald-700">{String(b.payment_status)}</span>
                         </div>
                         <div className="mt-1 text-slate-600">
-                          {String(b.full_name)} ({String(b.email)}) • {String(b.slot_date)} {String(b.slot_time)} •{' '}
+                          {String(b.full_name)} ({String(b.email)}) â€¢ {String(b.slot_date)} {String(b.slot_time)} â€¢{' '}
                           {String(b.currency)} {String(b.amount)} via{' '}
                           {String(b.payment_gateway).toUpperCase()}
                         </div>

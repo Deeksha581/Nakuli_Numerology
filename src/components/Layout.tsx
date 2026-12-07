@@ -1,22 +1,23 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { Menu, MessageCircle, Phone, ShieldCheck, X } from 'lucide-react';
+import { Globe, Menu, Phone, ShieldCheck, X } from 'lucide-react';
 import { SocialLinks, WhatsAppDeskWidget } from './SocialLinks';
 import { BootChatWidget } from './BootChatWidget';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
-  { to: '/about', label: 'About Us' },
   { to: '/services', label: 'Services' },
   { to: '/calculators', label: 'Calculators' },
-  { to: '/why-choose-us', label: 'Why Choose Us' },
+  { to: '/palmistry', label: 'Palmistry' },
+  { to: '/academy', label: 'Academy' },
   { to: '/blog', label: 'Life Path 1–9' },
-  { to: '/media', label: 'Media' },
-  { to: '/contact', label: 'Contact Us' },
+  { to: '/portal', label: 'Client Portal' },
+  { to: '/contact', label: 'Contact' },
 ];
 
 export function Layout() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [lang, setLang] = useState<'EN' | 'KN' | 'HI'>('EN');
 
   return (
     <div className="flex min-h-screen flex-col text-slate-100">
@@ -27,23 +28,42 @@ export function Layout() {
             <span className="font-semibold tracking-wide text-[#E6C76B]">numerologybangalore.in</span>
             <span className="hidden sm:inline text-slate-600">|</span>
             <span className="hidden sm:inline text-slate-300">
-              Vedic &amp; Chaldean Numerology Consultancy (B2C &amp; B2B)
+              {lang === 'KN'
+                ? 'ನಾಗೈಕ, ನಕುಲಿ ಸಂಖ್ಯಾಶಾಸ್ತ್ರ ಸಲಹಾ ಕೇಂದ್ರ (B2C & B2B)'
+                : lang === 'HI'
+                  ? 'नागैका, नकुली अंकज्योतिष परामर्श केंद्र (B2C & B2B)'
+                  : 'Vedic & Chaldean Numerology Consultancy (B2C & B2B)'}
             </span>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
+            <div className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-slate-900/80 px-2 py-0.5 text-[11px]">
+              <Globe className="h-3 w-3 text-[#E6C76B]" />
+              {(['EN', 'KN', 'HI'] as const).map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setLang(code)}
+                  className={`rounded px-1.5 py-0.5 font-semibold transition ${
+                    lang === code ? 'bg-[#C59B27] text-slate-950' : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {code === 'EN' ? 'EN' : code === 'KN' ? 'ಕನ್ನಡ' : 'हिन्दी'}
+                </button>
+              ))}
+            </div>
             <a
-              href="tel:+919845027108"
+              href="tel:+918660085389"
               className="inline-flex items-center gap-1.5 text-slate-200 hover:text-[#E6C76B] transition"
             >
               <Phone className="h-3.5 w-3.5 text-[#E6C76B]" />
-              <span>+91 98450 27108</span>
+              <span>+91 86600 85389</span>
             </a>
             <Link
               to="/admin"
               className="inline-flex items-center gap-1 text-slate-400 hover:text-[#E6C76B] transition"
             >
               <ShieldCheck className="h-3.5 w-3.5 text-[#C59B27]" />
-              <span>Admin Console</span>
+              <span>Admin</span>
             </Link>
           </div>
         </div>
@@ -57,13 +77,13 @@ export function Layout() {
               <div className="absolute -inset-1 rounded-full bg-[#C59B27]/30 blur-xs transition group-hover:bg-[#C59B27]/60"></div>
               <img
                 src="/logo-mark.svg"
-                alt="Naganiaka, Nakuli Numerology Logo"
+                alt="Nagaika, Nakuli Numerology Logo"
                 className="relative h-11 w-11 shrink-0 rounded-full shadow-md"
               />
             </div>
             <div>
               <div className="font-display text-lg font-bold leading-tight tracking-tight text-white sm:text-xl group-hover:text-[#F3E5AB] transition">
-                Naganiaka, Nakuli Numerology
+                Nagaika, Nakuli Numerology
               </div>
               <div className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#E6C76B]">
                 Numerology Consultancy
@@ -164,10 +184,10 @@ export function Layout() {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-4">
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3">
-              <img src="/logo-mark.svg" alt="Naganiaka, Nakuli Numerology" className="h-11 w-11" />
+              <img src="/logo-mark.svg" alt="Nagaika, Nakuli Numerology" className="h-11 w-11" />
               <div>
                 <h2 className="font-display text-lg font-bold text-white">
-                  Naganiaka, Nakuli Numerology
+                  Nagaika, Nakuli Numerology
                 </h2>
                 <p className="text-[11px] uppercase tracking-widest text-[#E6C76B]">
                   numerologybangalore.in
@@ -236,13 +256,18 @@ export function Layout() {
                 </Link>
               </li>
               <li>
-                <Link to="/media" className="hover:text-[#E6C76B]">
-                  Video Streaming &amp; Gallery
+                <Link to="/academy" className="hover:text-[#E6C76B]">
+                  Nakuli Academy &amp; Certificates
                 </Link>
               </li>
               <li>
-                <Link to="/enquiry" className="hover:text-[#E6C76B]">
-                  Book Slot &amp; Payment Checkout
+                <Link to="/palmistry" className="hover:text-[#E6C76B]">
+                  Palmistry &amp; Hand Analysis
+                </Link>
+              </li>
+              <li>
+                <Link to="/faq" className="hover:text-[#E6C76B]">
+                  FAQ, Privacy, Terms &amp; Refunds
                 </Link>
               </li>
             </ul>
@@ -254,14 +279,14 @@ export function Layout() {
               Level 3, Vishwakarma Prestige, 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038
             </p>
             <p className="mt-2 text-sm text-slate-300">Email: contact@numerologybangalore.in</p>
-            <p className="mt-1 text-sm text-slate-300">Phone: +91 98450 27108</p>
+            <p className="mt-1 text-sm text-slate-300">Phone: +91 86600 85389</p>
             <p className="mt-3 text-xs text-slate-500">
               Payments: Razorpay &amp; Cashfree (India INR) • PayPal (International USD)
             </p>
           </div>
         </div>
         <div className="border-t border-slate-800/80 px-4 py-4 text-center text-xs text-slate-500">
-          © {new Date().getFullYear()} Naganiaka, Nakuli Numerology (numerologybangalore.in). All
+          © {new Date().getFullYear()} Nagaika, Nakuli Numerology (numerologybangalore.in). All
           rights reserved.
         </div>
       </footer>

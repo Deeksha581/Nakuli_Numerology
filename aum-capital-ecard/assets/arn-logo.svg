@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" role="img" aria-label="ARN CAPITAL Logo">
+  <ellipse cx="120" cy="60" rx="116" ry="56" fill="#ffffff" stroke="#dbe5f2" stroke-width="2.5"/>
+  <text x="74" y="57" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="34" fill="#0a2463" letter-spacing="1">AR</text>
+  <path d="M108 46 H134 M128 40 L135 46 L128 52" fill="none" stroke="#0a2463" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="158" y="57" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="34" fill="#0a2463">N</text>
+  <text x="120" y="84" text-anchor="middle" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="600" font-size="14.5" fill="#0a2463" letter-spacing="2.2">ARN CAPITAL</text>
+</svg>

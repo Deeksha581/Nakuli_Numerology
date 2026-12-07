@@ -1,4 +1,4 @@
-import crypto from 'node:crypto';
+﻿import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
@@ -18,6 +18,7 @@ import {
   updateSystemSettings,
 } from './lib/notifications.js';
 import {
+  analyzeBusinessOrHouse,
   analyzeMobileNumber,
   analyzeNumerologyProfile,
   analyzeVehicleNumber,
@@ -150,6 +151,16 @@ export function createApp() {
     }
   });
 
+  app.post('/api/numerology/business', (req, res) => {
+    try {
+      const { input, category, dob } = req.body || {};
+      const result = analyzeBusinessOrHouse({ input, category, dob });
+      return res.json({ result });
+    } catch (err) {
+      return res.status(400).json({ error: err.message });
+    }
+  });
+
   app.post('/api/otp/send', async (req, res) => {
     const { phone } = req.body || {};
     const cleaned = String(phone || '').replace(/[^\d+]/g, '');
@@ -169,7 +180,7 @@ export function createApp() {
     // Send real SMS if Twilio configured, otherwise log delivery mode
     const smsResult = await sendRealSms({
       to: cleaned,
-      message: `Your Naganiaka, Nakuli Numerology verification code is: ${code}. Valid for 5 minutes.`,
+      message: `Your Nagaika, Nakuli Numerology verification code is: ${code}. Valid for 5 minutes.`,
     });
 
     return res.json({
@@ -383,7 +394,7 @@ export function createApp() {
         gateway: isFree ? 'hardship_waiver' : normalizedGateway,
         orderId,
         paymentStatus,
-        razorpayKeyId: normalizedGateway === 'razorpay' ? (getSystemSettings().RAZORPAY_KEY_ID || 'rzp_test_NaganiakaDemo') : undefined,
+        razorpayKeyId: normalizedGateway === 'razorpay' ? (getSystemSettings().RAZORPAY_KEY_ID || 'rzp_test_NagaikaDemo') : undefined,
       },
       notifications,
     });
@@ -482,13 +493,13 @@ export function createApp() {
     // Mask sensitive pass in response
     const maskedSettings = { ...settings };
     if (maskedSettings.SMTP_PASS) {
-      maskedSettings.SMTP_PASS = '••••••••••••';
+      maskedSettings.SMTP_PASS = 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢';
     }
     if (maskedSettings.TWILIO_AUTH_TOKEN) {
-      maskedSettings.TWILIO_AUTH_TOKEN = '••••••••••••';
+      maskedSettings.TWILIO_AUTH_TOKEN = 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢';
     }
     if (maskedSettings.RAZORPAY_KEY_SECRET) {
-      maskedSettings.RAZORPAY_KEY_SECRET = '••••••••••••';
+      maskedSettings.RAZORPAY_KEY_SECRET = 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢';
     }
 
     return res.json({
@@ -515,13 +526,13 @@ export function createApp() {
     const incoming = req.body || {};
     // Don't overwrite password with masked value
     const toUpdate = { ...incoming };
-    if (toUpdate.SMTP_PASS === '••••••••••••') {
+    if (toUpdate.SMTP_PASS === 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢') {
       delete toUpdate.SMTP_PASS;
     }
-    if (toUpdate.TWILIO_AUTH_TOKEN === '••••••••••••') {
+    if (toUpdate.TWILIO_AUTH_TOKEN === 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢') {
       delete toUpdate.TWILIO_AUTH_TOKEN;
     }
-    if (toUpdate.RAZORPAY_KEY_SECRET === '••••••••••••') {
+    if (toUpdate.RAZORPAY_KEY_SECRET === 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢') {
       delete toUpdate.RAZORPAY_KEY_SECRET;
     }
 
@@ -541,12 +552,12 @@ export function createApp() {
 
     const result = await sendRealEmail({
       to: toEmail,
-      subject: 'Test Email from Naganiaka, Nakuli Numerology',
-      text: `This is a live test email from your Naganiaka Numerology platform (numerologybangalore.in). Your SMTP email gateway is working!`,
+      subject: 'Test Email from Nagaika, Nakuli Numerology',
+      text: `This is a live test email from your Nagaika Numerology platform (numerologybangalore.in). Your SMTP email gateway is working!`,
       html: `
         <div style="font-family: Arial, sans-serif; padding: 20px; background: #0F172A; color: #FAF8F5; border-radius: 12px; border: 1px solid #C59B27;">
-          <h2 style="color: #E6C76B; margin: 0 0 10px;">Naganiaka, Nakuli Numerology</h2>
-          <p style="color: #10B981; font-weight: bold;">✔ Live SMTP Gateway Verification Succeeded!</p>
+          <h2 style="color: #E6C76B; margin: 0 0 10px;">Nagaika, Nakuli Numerology</h2>
+          <p style="color: #10B981; font-weight: bold;">âœ” Live SMTP Gateway Verification Succeeded!</p>
           <p style="color: #CBD5E1;">This email confirms that your Gmail / SMTP configuration on <strong>numerologybangalore.in</strong> is active and delivering live messages to your inbox.</p>
         </div>
       `,

@@ -1,4 +1,5 @@
 import type {
+  BusinessHouseResult,
   CompatibilityResult,
   GalleryMediaItem,
   LifePathItem,
@@ -82,6 +83,15 @@ export const api = {
     person2Dob: string;
   }) =>
     request<{ result: CompatibilityResult }>('/api/numerology/compatibility', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  calculateBusinessOrHouse: (payload: {
+    input: string;
+    category: 'business' | 'brand' | 'house' | 'signature';
+    dob?: string;
+  }) =>
+    request<{ result: BusinessHouseResult }>('/api/numerology/business', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),

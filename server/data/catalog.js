@@ -1,5 +1,5 @@
-export const BRAND_PROFILE = {
-  name: 'Naganiaka, Nakuli Numerology',
+﻿export const BRAND_PROFILE = {
+  name: 'Nagaika, Nakuli Numerology',
   shortTitle: 'NUMEROLOGY CONSULTANCY',
   tagline: 'Your Trusted Financial & Life Guidance Partner',
   subTagline:
@@ -10,11 +10,11 @@ export const BRAND_PROFILE = {
   phone: '+91 98450 27108',
   whatsappNumber: '919845027108',
   address: 'Level 3, Vishwakarma Prestige, 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038',
-  operatingHours: 'Mon – Sat: 9:30 AM – 7:30 PM IST | Sun: By Prior Appointment',
+  operatingHours: 'Mon â€“ Sat: 9:30 AM â€“ 7:30 PM IST | Sun: By Prior Appointment',
   socialChannels: {
-    instagram: 'https://www.instagram.com/naganiaka_nakuli_numerology/',
-    linkedin: 'https://www.linkedin.com/company/naganiaka-nakuli-numerology/',
-    youtube: 'https://www.youtube.com/@NaganiakaNakuliNumerology',
+    instagram: 'https://www.instagram.com/Nagaika_nakuli_numerology/',
+    linkedin: 'https://www.linkedin.com/company/Nagaika-nakuli-numerology/',
+    youtube: 'https://www.youtube.com/@NagaikaNakuliNumerology',
   },
 };
 
@@ -97,7 +97,7 @@ export const SERVICES = [
     deliverables: [
       '25-minute empathetic one-on-one session',
       'Core birth-date clarity and stabilizing action steps',
-      'Zero fee — priority hardship slots reserved weekly',
+      'Zero fee â€” priority hardship slots reserved weekly',
     ],
     durationMinutes: 25,
     priceInr: 0,
@@ -114,7 +114,7 @@ export const SERVICES = [
     deliverables: [
       'Newborn, personal spelling correction, or brand naming',
       'Chaldean & Pythagorean compound number balance',
-      '3–5 curated harmonious name options',
+      '3â€“5 curated harmonious name options',
     ],
     durationMinutes: 45,
     priceInr: 2499,
@@ -392,7 +392,7 @@ export const MEDIA_ITEMS = {
       videoUrl: '/media/numerology-overview.mp4',
       thumbnailUrl: '/media/gallery-consultation.svg',
       description:
-        'An introductory walkthrough on Mulank, Bhagyank, and practical corporate & career numerology alignment at Naganiaka, Nakuli Numerology.',
+        'An introductory walkthrough on Mulank, Bhagyank, and practical corporate & career numerology alignment at Nagaika, Nakuli Numerology.',
     },
     {
       id: 'vid-2',

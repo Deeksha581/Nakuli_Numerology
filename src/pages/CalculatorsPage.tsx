@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  Building2,
   Calculator,
   Car,
   Download,
@@ -13,6 +14,7 @@ import {
 import { api } from '../api/client';
 import { downloadCalculationReportPdf } from '../lib/pdfReceipt';
 import type {
+  BusinessHouseResult,
   CompatibilityResult,
   MobileNumerologyResult,
   NumerologyResult,
@@ -20,7 +22,7 @@ import type {
   VehicleNumerologyResult,
 } from '../types';
 
-type CalcTab = 'birth' | 'mobile' | 'vehicle' | 'rashi' | 'compatibility';
+type CalcTab = 'birth' | 'mobile' | 'vehicle' | 'rashi' | 'compatibility' | 'business';
 
 const TABS: Array<{ id: CalcTab; label: string; icon: typeof Calculator }> = [
   { id: 'birth', label: 'Birth Date & Lo Shu (4 Systems)', icon: Calculator },
@@ -28,6 +30,7 @@ const TABS: Array<{ id: CalcTab; label: string; icon: typeof Calculator }> = [
   { id: 'vehicle', label: 'Vehicle Number Check', icon: Car },
   { id: 'rashi', label: 'Rashi & Nakshatra from Name', icon: Sun },
   { id: 'compatibility', label: 'Marriage & Partner Match', icon: Heart },
+  { id: 'business', label: 'Business / Brand / House', icon: Building2 },
 ];
 
 export function CalculatorsPage() {
@@ -63,6 +66,13 @@ export function CalculatorsPage() {
   const [person2Name, setPerson2Name] = useState('Ananya');
   const [person2Dob, setPerson2Dob] = useState('1996-09-21');
   const [compatResult, setCompatResult] = useState<CompatibilityResult | null>(null);
+
+  // Tab 6: Business / Brand / House / Signature
+  const [bizInput, setBizInput] = useState('Nagaika Tech Ventures');
+  const [bizCategory, setBizCategory] = useState<'business' | 'brand' | 'house' | 'signature'>('business');
+  const [bizDob, setBizDob] = useState('1995-08-15');
+  const [bizResult, setBizResult] = useState<BusinessHouseResult | null>(null);
+
   const resultRef = useRef<HTMLDivElement | null>(null);
 
   const downloadPdfForTab = (
@@ -73,6 +83,7 @@ export function CalculatorsPage() {
       vehicle?: VehicleNumerologyResult | null;
       rashi?: RashiNameResult | null;
       compat?: CompatibilityResult | null;
+      business?: BusinessHouseResult | null;
     }
   ) => {
     if (tab === 'birth' && payload.birth) {
@@ -152,6 +163,20 @@ export function CalculatorsPage() {
         footerNote: c.guidance,
         fileName: `Compatibility-${c.person1.name}-${c.person2.name}.pdf`.replace(/[^a-zA-Z0-9.-]/g, '_'),
       });
+    } else if (tab === 'business' && payload.business) {
+      const b = payload.business;
+      downloadCalculationReportPdf({
+        title: `${b.category.toUpperCase()} Analysis: ${b.input}`,
+        subtitle: `${b.compatibilityStatus} (${b.compatibilityScore}%)`,
+        rows: [
+          { label: 'Chaldean Total / Root', value: `${b.chaldeanTotal} (Root ${b.rootNumber})` },
+          { label: 'Pythagorean Total / Root', value: `${b.pythagoreanTotal} (Root ${b.pythagoreanRoot})` },
+          { label: 'Planetary Ruler', value: b.planet },
+          { label: 'Lucky Colors', value: b.luckyColors },
+        ],
+        footerNote: b.vibration,
+        fileName: `Business-House-Report-${b.rootNumber}.pdf`,
+      });
     }
   };
 
@@ -186,6 +211,14 @@ export function CalculatorsPage() {
         });
         setCompatResult(res.result);
         downloadPdfForTab('compatibility', { compat: res.result });
+      } else if (activeTab === 'business') {
+        const res = await api.calculateBusinessOrHouse({
+          input: bizInput,
+          category: bizCategory,
+          dob: bizDob,
+        });
+        setBizResult(res.result);
+        downloadPdfForTab('business', { business: res.result });
       }
       setStatusMsg('Calculation complete & PDF Report downloaded!');
       setTimeout(() => {
@@ -430,6 +463,52 @@ export function CalculatorsPage() {
               </>
             )}
 
+            {activeTab === 'business' && (
+              <>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Analysis Type
+                  </label>
+                  <select
+                    value={bizCategory}
+                    onChange={(e) =>
+                      setBizCategory(e.target.value as 'business' | 'brand' | 'house' | 'signature')
+                    }
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                  >
+                    <option value="business">Business / Company Name</option>
+                    <option value="brand">Brand / Product Name</option>
+                    <option value="house">House / Flat Number</option>
+                    <option value="signature">Personal Signature Name</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Name or House Number *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={bizInput}
+                    onChange={(e) => setBizInput(e.target.value)}
+                    placeholder="e.g. Nagaika Tech Ventures or Flat 402"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Owner Date of Birth (for Alignment Score)
+                  </label>
+                  <input
+                    type="date"
+                    value={bizDob}
+                    onChange={(e) => setBizDob(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+              </>
+            )}
+
             {error && (
               <div className="rounded-xl border border-rose-300 bg-rose-50 px-3 py-2 text-xs text-rose-700">
                 {error}
@@ -467,7 +546,8 @@ export function CalculatorsPage() {
                   </h3>
                 </div>
                 <span className="rounded-full bg-[#C59B27]/20 px-3 py-1 text-xs font-bold text-[#E6C76B]">
-                  Personal Year {birthResult.personalYear}
+                  Year {birthResult.personalYear} • Month {birthResult.personalMonth ?? '-'} • Day{' '}
+                  {birthResult.personalDay ?? '-'}
                 </span>
               </div>
 
@@ -740,6 +820,78 @@ export function CalculatorsPage() {
               <p className="rounded-2xl bg-slate-950/50 p-4 text-xs leading-relaxed text-slate-200">
                 {compatResult.guidance}
               </p>
+              {compatResult.p1LoShu && compatResult.p2LoShu && (
+                <div className="grid gap-4 rounded-2xl border border-white/10 bg-slate-950/60 p-4 sm:grid-cols-2">
+                  {[
+                    { label: compatResult.person1.name, grid: compatResult.p1LoShu.grid },
+                    { label: compatResult.person2.name, grid: compatResult.p2LoShu.grid },
+                  ].map((item, idx) => (
+                    <div key={idx}>
+                      <div className="mb-2 text-[11px] font-bold text-[#E6C76B]">
+                        {item.label} Lo Shu Grid
+                      </div>
+                      <div className="grid grid-cols-3 gap-1.5">
+                        {item.grid.flat().map((c) => (
+                          <div
+                            key={c.number}
+                            className={`flex h-8 items-center justify-center rounded-lg text-xs font-bold ${
+                              c.present
+                                ? 'border border-[#C59B27]/60 bg-[#C59B27]/20 text-[#F3E5AB]'
+                                : 'border border-slate-800 bg-slate-900/70 text-slate-600'
+                            }`}
+                          >
+                            {c.present ? String(c.number).repeat(Math.min(c.count, 2)) : c.number}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeTab === 'business' && bizResult && (
+            <div className="space-y-5">
+              <div className="border-b border-white/10 pb-4">
+                <div className="text-xs uppercase text-slate-400">
+                  {bizResult.category} Numerology Analysis
+                </div>
+                <h3 className="font-display text-2xl font-bold text-[#F3E5AB]">
+                  {bizResult.input} — {bizResult.compatibilityStatus}
+                </h3>
+              </div>
+              <div className="grid grid-cols-3 gap-4">
+                <div className="rounded-2xl bg-slate-950/70 p-4 text-center">
+                  <div className="text-xs text-slate-400">Chaldean Sum</div>
+                  <div className="mt-1 text-2xl font-bold">
+                    {bizResult.chaldeanTotal} ({bizResult.rootNumber})
+                  </div>
+                </div>
+                <div className="rounded-2xl bg-slate-950/70 p-4 text-center">
+                  <div className="text-xs text-slate-400">Pythagorean</div>
+                  <div className="mt-1 text-2xl font-bold text-[#E6C76B]">
+                    {bizResult.pythagoreanTotal} ({bizResult.pythagoreanRoot})
+                  </div>
+                </div>
+                <div className="rounded-2xl bg-slate-950/70 p-4 text-center">
+                  <div className="text-xs text-slate-400">Alignment</div>
+                  <div className="mt-1 text-2xl font-bold text-emerald-400">
+                    {bizResult.compatibilityScore}%
+                  </div>
+                </div>
+              </div>
+              <div className="rounded-2xl bg-slate-950/60 p-4 text-sm space-y-2">
+                <div>
+                  <span className="text-slate-400">Planetary Ruler:</span>{' '}
+                  <strong className="text-[#F3E5AB]">{bizResult.planet}</strong>
+                </div>
+                <div>
+                  <span className="text-slate-400">Brand Colors:</span>{' '}
+                  <span className="text-slate-200">{bizResult.luckyColors}</span>
+                </div>
+                <p className="text-slate-300 text-xs">{bizResult.vibration}</p>
+              </div>
             </div>
           )}
 
@@ -748,7 +900,8 @@ export function CalculatorsPage() {
             (activeTab === 'mobile' && !mobileResult) ||
             (activeTab === 'vehicle' && !vehicleResult) ||
             (activeTab === 'rashi' && !rashiResult) ||
-            (activeTab === 'compatibility' && !compatResult)) && (
+            (activeTab === 'compatibility' && !compatResult) ||
+            (activeTab === 'business' && !bizResult)) && (
             <div className="flex h-full min-h-[280px] flex-col items-center justify-center text-center">
               <Calculator className="h-12 w-12 text-[#C59B27]/70" />
               <h3 className="font-display mt-4 text-2xl font-bold text-white">
@@ -770,7 +923,8 @@ export function CalculatorsPage() {
                 (activeTab === 'mobile' && mobileResult) ||
                 (activeTab === 'vehicle' && vehicleResult) ||
                 (activeTab === 'rashi' && rashiResult) ||
-                (activeTab === 'compatibility' && compatResult)) && (
+                (activeTab === 'compatibility' && compatResult) ||
+                (activeTab === 'business' && bizResult)) && (
                 <button
                   type="button"
                   onClick={() =>
@@ -780,6 +934,7 @@ export function CalculatorsPage() {
                       vehicle: vehicleResult,
                       rashi: rashiResult,
                       compat: compatResult,
+                      business: bizResult,
                     })
                   }
                   className="inline-flex items-center gap-1.5 rounded-xl border border-[#C59B27]/60 bg-slate-900 px-4 py-2 text-xs font-bold text-[#E6C76B] transition hover:bg-[#C59B27]/15"

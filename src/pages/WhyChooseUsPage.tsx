@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import {
   BadgeCheck,
   Briefcase,
@@ -12,7 +12,7 @@ const STRENGTHS = [
   {
     icon: BadgeCheck,
     title: 'Structured, Non-Fatalistic Approach',
-    desc: 'We translate birth-date and name calculations into practical decision frameworks—never fear-driven predictions.',
+    desc: 'We translate birth-date and name calculations into practical decision frameworksâ€”never fear-driven predictions.',
   },
   {
     icon: Briefcase,
@@ -49,7 +49,7 @@ export function WhyChooseUsPage() {
           Our Strengths &amp; Client Benefits
         </span>
         <h1 className="font-display mt-2 text-4xl font-bold text-white sm:text-5xl">
-          Why Choose Naganiaka, Nakuli Numerology
+          Why Choose Nagaika, Nakuli Numerology
         </h1>
         <p className="mt-4 text-base leading-relaxed text-slate-300">
           Clients choose us for analytical depth, transparent pricing, and clear communication
