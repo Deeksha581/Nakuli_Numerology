@@ -200,7 +200,7 @@ export function ContactPage() {
                   disabled={phone.replace(/\D/g, '').length < 8}
                   className="rounded-xl border border-[#C59B27] bg-[#FAF8F5] px-4 py-2.5 text-xs font-bold text-[#8F6B12] transition hover:bg-[#C59B27] hover:text-slate-950 disabled:opacity-50"
                 >
-                  {otpVerified ? 'OTP Verified âœ“' : 'Send OTP'}
+                  {otpVerified ? 'OTP Verified ✓' : 'Send OTP'}
                 </button>
               </div>
 
@@ -338,7 +338,7 @@ export function ContactPage() {
               <div className="flex items-start gap-3">
                 <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#E6C76B]" />
                 <div>
-                  <div>Mon â€“ Sat: 9:30 AM â€“ 7:30 PM IST</div>
+                  <div>Mon – Sat: 9:30 AM – 7:30 PM IST</div>
                   <div className="text-xs text-slate-400">Sun: By Prior Appointment</div>
                 </div>
               </div>
@@ -371,7 +371,7 @@ export function ContactPage() {
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900">
                 <MapPin className="h-4 w-4 text-[#8F6B12]" />
-                Indiranagar, Bengaluru â€¢ Pin Marker
+                Indiranagar, Bengaluru • Pin Marker
               </span>
               <span className="text-[11px] text-slate-500">12.9716Â° N, 77.6412Â° E</span>
             </div>

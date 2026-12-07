@@ -356,7 +356,7 @@ export async function dispatchAdminNotifications({
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #E2E8F0; border-radius: 16px; background: #FAF8F5; color: #0F172A;">
           <div style="text-align: center; border-bottom: 2px solid #C59B27; padding-bottom: 16px; margin-bottom: 20px;">
             <h2 style="margin: 0; color: #0F172A; font-family: Georgia, serif;">Nagaika, Nakuli Numerology</h2>
-            <p style="margin: 4px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #8F6B12;">Your Trusted Financial Guidance Partner â€¢ numerologybangalore.in</p>
+            <p style="margin: 4px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #8F6B12;">Your Trusted Financial Guidance Partner • numerologybangalore.in</p>
           </div>
           <p style="font-size: 15px;">Dear <strong>${clientName || 'Seeker'}</strong>,</p>
           <p style="font-size: 14px; line-height: 1.6; color: #334155;">We have received your booking and details:</p>

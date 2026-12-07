@@ -81,7 +81,7 @@ export function HomePage() {
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#C59B27]/35 bg-[#C59B27]/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E6C76B]">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>B2C &amp; B2B Numerology Consultancy â€¢ Bengaluru</span>
+              <span>B2C &amp; B2B Numerology Consultancy • Bengaluru</span>
             </div>
 
             <h1 className="font-display mt-6 text-4xl font-bold leading-[1.08] text-white sm:text-5xl lg:text-6xl">
@@ -97,7 +97,7 @@ export function HomePage() {
 
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
               Date of Birth Analysis, Personal Numerology Consultation, and Career, Educational
-              &amp; Corporate Strategy â€” uniting Vedic and Chaldean precision for individuals,
+              &amp; Corporate Strategy — uniting Vedic and Chaldean precision for individuals,
               families, and enterprises worldwide.
             </p>
 
@@ -130,7 +130,7 @@ export function HomePage() {
               </div>
               <div className="pl-4">
                 <div className="font-display text-2xl font-bold text-[#F3E5AB] sm:text-3xl">
-                  â‚¹0 Waiver
+                  ₹0 Waiver
                 </div>
                 <div className="mt-0.5 text-xs text-slate-400">For People in Need</div>
               </div>
@@ -185,7 +185,7 @@ export function HomePage() {
               <UserCheck className="h-6 w-6" />
             </div>
             <h3 className="font-display mt-5 text-2xl font-bold text-white">
-              B2C â€” Personal &amp; Family Guidance
+              B2C — Personal &amp; Family Guidance
             </h3>
             <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
               Direct one-on-one consultations covering Date-of-Birth Number Analysis, Personal
@@ -223,10 +223,10 @@ export function HomePage() {
               <Building2 className="h-6 w-6" />
             </div>
             <h3 className="font-display mt-5 text-2xl font-bold text-white">
-              B2B â€” Corporate &amp; Business Advisory
+              B2B — Corporate &amp; Business Advisory
             </h3>
             <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-              Analytical numerology insights for businesses, startups, and corporate leaders â€”
+              Analytical numerology insights for businesses, startups, and corporate leaders —
               aligning leadership profiles, brand identity, financial planning cycles, and team
               synergy.
             </p>
@@ -308,7 +308,7 @@ export function HomePage() {
                     ) : (
                       <span>
                         <span className="text-[#F3E5AB]">
-                          â‚¹{service.priceInr.toLocaleString('en-IN')}
+                          ₹{service.priceInr.toLocaleString('en-IN')}
                         </span>{' '}
                         <span className="text-xs font-normal text-slate-400">
                           / ${service.priceUsd}
@@ -337,7 +337,7 @@ export function HomePage() {
               Educational Archetypes
             </span>
             <h2 className="font-display mt-2 text-3xl font-bold text-white sm:text-4xl">
-              Explore Life Path Numbers 1 â€“ 9
+              Explore Life Path Numbers 1 – 9
             </h2>
           </div>
           <Link
@@ -381,7 +381,7 @@ export function HomePage() {
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#C59B27]/35 bg-[#C59B27]/10 px-3 py-1 text-xs font-semibold text-[#E6C76B]">
                 <span>Number {selectedLifePath.number}</span>
-                <span>â€¢</span>
+                <span>•</span>
                 <span>Ruling Planet / Element: {selectedLifePath.element}</span>
               </div>
               <h3 className="font-display mt-4 text-3xl font-bold text-white">
@@ -434,7 +434,7 @@ export function HomePage() {
                 className="w-full rounded-2xl object-contain"
               />
               <h3 className="font-display mt-5 text-xl font-bold text-[#F3E5AB]">
-                Lo Shu 3Ã—3 Magic Square
+                Lo Shu 3×3 Magic Square
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
                 Maps energetic distribution across your Thought Plane (4-9-2), Will Plane (3-5-7),
@@ -616,7 +616,7 @@ export function HomePage() {
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
               Every session at Nagaika, Nakuli Numerology combines traditional Vedic/Chaldean
-              insight with structured life, career, and financial planning â€” backed by transparent
+              insight with structured life, career, and financial planning — backed by transparent
               Razorpay/Cashfree &amp; PayPal booking and verified Bengaluru support.
             </p>
             <div className="mt-6 flex flex-wrap gap-6 text-sm text-slate-200">

@@ -10,7 +10,7 @@
   phone: '+91 98450 27108',
   whatsappNumber: '919845027108',
   address: 'Level 3, Vishwakarma Prestige, 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038',
-  operatingHours: 'Mon â€“ Sat: 9:30 AM â€“ 7:30 PM IST | Sun: By Prior Appointment',
+  operatingHours: 'Mon – Sat: 9:30 AM – 7:30 PM IST | Sun: By Prior Appointment',
   socialChannels: {
     instagram: 'https://www.instagram.com/Nagaika_nakuli_numerology/',
     linkedin: 'https://www.linkedin.com/company/Nagaika-nakuli-numerology/',
@@ -97,7 +97,7 @@ export const SERVICES = [
     deliverables: [
       '25-minute empathetic one-on-one session',
       'Core birth-date clarity and stabilizing action steps',
-      'Zero fee â€” priority hardship slots reserved weekly',
+      'Zero fee — priority hardship slots reserved weekly',
     ],
     durationMinutes: 25,
     priceInr: 0,
@@ -114,7 +114,7 @@ export const SERVICES = [
     deliverables: [
       'Newborn, personal spelling correction, or brand naming',
       'Chaldean & Pythagorean compound number balance',
-      '3â€“5 curated harmonious name options',
+      '3–5 curated harmonious name options',
     ],
     durationMinutes: 45,
     priceInr: 2499,

@@ -44,7 +44,7 @@ export function SocialLinks({ variant = 'header' }: SocialLinksProps) {
       <>
         <aside
           aria-label="Official Social Media Channels"
-          className="no-print fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-2.5 rounded-2xl border border-[#C59B27]/40 bg-[#0F172A]/95 p-2 shadow-2xl backdrop-blur-md lg:flex"
+          className="no-print fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-2.5 rounded-2xl border border-[#C59B27]/40 bg-[#0F172A]/95 p-2 shadow-2xl backdrop-blur-md 2xl:flex"
         >
           {OFFICIAL_SOCIAL_CHANNELS.map((ch) => {
             const { name, href, subtitle, Icon } = ch;
@@ -54,7 +54,7 @@ export function SocialLinks({ variant = 'header' }: SocialLinksProps) {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={`${name} â€” ${subtitle}`}
+                title={`${name} — ${subtitle}`}
                 aria-label={name}
                 className="group relative flex h-10 w-10 items-center justify-center rounded-xl text-slate-300 transition-all hover:bg-[#C59B27] hover:text-slate-950"
               >
@@ -185,7 +185,7 @@ export function WhatsAppDeskWidget() {
               </div>
               <div>
                 <div className="text-xs font-bold leading-none">Nagaika WhatsApp Desk</div>
-                <div className="mt-1 text-[10px] text-emerald-100">+91 98450 27108 â€¢ Online</div>
+                <div className="mt-1 text-[10px] text-emerald-100">+91 98450 27108 • Online</div>
               </div>
             </div>
             <button

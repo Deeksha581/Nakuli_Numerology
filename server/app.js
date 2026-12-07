@@ -493,13 +493,13 @@ export function createApp() {
     // Mask sensitive pass in response
     const maskedSettings = { ...settings };
     if (maskedSettings.SMTP_PASS) {
-      maskedSettings.SMTP_PASS = 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢';
+      maskedSettings.SMTP_PASS = '••••••••••••';
     }
     if (maskedSettings.TWILIO_AUTH_TOKEN) {
-      maskedSettings.TWILIO_AUTH_TOKEN = 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢';
+      maskedSettings.TWILIO_AUTH_TOKEN = '••••••••••••';
     }
     if (maskedSettings.RAZORPAY_KEY_SECRET) {
-      maskedSettings.RAZORPAY_KEY_SECRET = 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢';
+      maskedSettings.RAZORPAY_KEY_SECRET = '••••••••••••';
     }
 
     return res.json({
@@ -526,13 +526,13 @@ export function createApp() {
     const incoming = req.body || {};
     // Don't overwrite password with masked value
     const toUpdate = { ...incoming };
-    if (toUpdate.SMTP_PASS === 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢') {
+    if (toUpdate.SMTP_PASS === '••••••••••••') {
       delete toUpdate.SMTP_PASS;
     }
-    if (toUpdate.TWILIO_AUTH_TOKEN === 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢') {
+    if (toUpdate.TWILIO_AUTH_TOKEN === '••••••••••••') {
       delete toUpdate.TWILIO_AUTH_TOKEN;
     }
-    if (toUpdate.RAZORPAY_KEY_SECRET === 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢') {
+    if (toUpdate.RAZORPAY_KEY_SECRET === '••••••••••••') {
       delete toUpdate.RAZORPAY_KEY_SECRET;
     }
 
@@ -557,7 +557,7 @@ export function createApp() {
       html: `
         <div style="font-family: Arial, sans-serif; padding: 20px; background: #0F172A; color: #FAF8F5; border-radius: 12px; border: 1px solid #C59B27;">
           <h2 style="color: #E6C76B; margin: 0 0 10px;">Nagaika, Nakuli Numerology</h2>
-          <p style="color: #10B981; font-weight: bold;">âœ” Live SMTP Gateway Verification Succeeded!</p>
+          <p style="color: #10B981; font-weight: bold;">✔ Live SMTP Gateway Verification Succeeded!</p>
           <p style="color: #CBD5E1;">This email confirms that your Gmail / SMTP configuration on <strong>numerologybangalore.in</strong> is active and delivering live messages to your inbox.</p>
         </div>
       `,

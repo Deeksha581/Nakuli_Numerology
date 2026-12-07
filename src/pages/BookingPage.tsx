@@ -320,7 +320,7 @@ export function BookingPage() {
               <span className="text-xs text-slate-500">Amount Paid</span>
               <div className="text-lg font-bold text-emerald-700">
                 {receipt.amount === 0
-                  ? 'â‚¹0 (Hardship Waiver)'
+                  ? '₹0 (Hardship Waiver)'
                   : `${receipt.currency} ${receipt.amount.toLocaleString()}`}
               </div>
             </div>
@@ -431,7 +431,7 @@ export function BookingPage() {
                 >
                   {services.map((s) => (
                     <option key={s.id} value={s.id}>
-                      {s.title} ({s.priceInr === 0 ? 'Free' : `â‚¹${s.priceInr} / $${s.priceUsd}`})
+                      {s.title} ({s.priceInr === 0 ? 'Free' : `₹${s.priceInr} / $${s.priceUsd}`})
                     </option>
                   ))}
                 </select>
@@ -495,7 +495,7 @@ export function BookingPage() {
                       <div className="text-xs font-bold">Razorpay (India)</div>
                       <Sparkles className="h-3.5 w-3.5 text-[#E6C76B]" />
                     </div>
-                    <div className="mt-0.5 text-[11px] opacity-80">UPI, GPay, PhonePe, Cards â€¢ INR</div>
+                    <div className="mt-0.5 text-[11px] opacity-80">UPI, GPay, PhonePe, Cards • INR</div>
                   </button>
 
                   <button
@@ -508,7 +508,7 @@ export function BookingPage() {
                     }`}
                   >
                     <div className="text-xs font-bold">Cashfree (India)</div>
-                    <div className="mt-0.5 text-[11px] opacity-80">Instant UPI &amp; NetBanking â€¢ INR</div>
+                    <div className="mt-0.5 text-[11px] opacity-80">Instant UPI &amp; NetBanking • INR</div>
                   </button>
 
                   <button
@@ -521,7 +521,7 @@ export function BookingPage() {
                     }`}
                   >
                     <div className="text-xs font-bold">PayPal (International)</div>
-                    <div className="mt-0.5 text-[11px] opacity-80">Global Cards &amp; Wallet â€¢ USD</div>
+                    <div className="mt-0.5 text-[11px] opacity-80">Global Cards &amp; Wallet • USD</div>
                   </button>
                 </div>
               </div>
@@ -567,10 +567,10 @@ export function BookingPage() {
                       <span className="text-slate-400">Consultation Fee</span>
                       <span className="font-bold text-[#E6C76B]">
                         {isFreeService
-                          ? 'â‚¹0 (Hardship Waiver)'
+                          ? '₹0 (Hardship Waiver)'
                           : gateway === 'paypal'
                             ? `$${activeService.priceUsd} USD`
-                            : `â‚¹${activeService.priceInr.toLocaleString('en-IN')} INR`}
+                            : `₹${activeService.priceInr.toLocaleString('en-IN')} INR`}
                       </span>
                     </div>
                   </div>
@@ -585,13 +585,13 @@ export function BookingPage() {
               </div>
               <ul className="mt-3 space-y-2">
                 <li>
-                  â€¢ <strong>Indian Customers:</strong> Razorpay &amp; Cashfree supporting Google Pay, PhonePe, Paytm, RuPay, Visa, Mastercard, NetBanking in INR.
+                  • <strong>Indian Customers:</strong> Razorpay &amp; Cashfree supporting Google Pay, PhonePe, Paytm, RuPay, Visa, Mastercard, NetBanking in INR.
                 </li>
                 <li>
-                  â€¢ <strong>International Customers:</strong> PayPal supported in USD.
+                  • <strong>International Customers:</strong> PayPal supported in USD.
                 </li>
                 <li>
-                  â€¢ <strong>PDF Digital Receipts:</strong> Instantly available for download and printing upon payment.
+                  • <strong>PDF Digital Receipts:</strong> Instantly available for download and printing upon payment.
                 </li>
               </ul>
               <div className="mt-4 flex items-center gap-1.5 text-[11px] text-emerald-700">
@@ -658,7 +658,7 @@ export function BookingPage() {
                     <span>{method.icon}</span>
                     <span>{method.name}</span>
                   </span>
-                  <span className="text-[#8F6B12]">Authorize â†’</span>
+                  <span className="text-[#8F6B12]">Authorize →</span>
                 </button>
               ))}
             </div>

@@ -12,7 +12,7 @@ const STRENGTHS = [
   {
     icon: BadgeCheck,
     title: 'Structured, Non-Fatalistic Approach',
-    desc: 'We translate birth-date and name calculations into practical decision frameworksâ€”never fear-driven predictions.',
+    desc: 'We translate birth-date and name calculations into practical decision frameworks—never fear-driven predictions.',
   },
   {
     icon: Briefcase,

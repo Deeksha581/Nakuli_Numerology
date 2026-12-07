@@ -41,7 +41,7 @@ export function BootChatWidget() {
     {
       id: 'init-1',
       sender: 'bot',
-      text: 'Welcome to BOOT Chat â€” Nagaika, Nakuli Numerology Assistant. Let us diagnose your concern.',
+      text: 'Welcome to BOOT Chat — Nagaika, Nakuli Numerology Assistant. Let us diagnose your concern.',
     },
     {
       id: 'init-2',
@@ -138,7 +138,7 @@ export function BootChatWidget() {
   };
 
   const handleSlotSelect = async (slot: SlotItem) => {
-    const slotLabel = `${slot.dateLabel} â€¢ ${slot.time}`;
+    const slotLabel = `${slot.dateLabel} • ${slot.time}`;
     appendMessages(
       { id: `u4-${Date.now()}`, sender: 'user', text: `Reserve ${slotLabel}` },
       {
@@ -343,7 +343,7 @@ export function BootChatWidget() {
                   >
                     <span className="inline-flex items-center gap-1.5">
                       <Calendar className="h-3.5 w-3.5 text-emerald-700" />
-                      {slot.dateLabel} â€” {slot.time}
+                      {slot.dateLabel} — {slot.time}
                     </span>
                     <span className="text-[11px] font-semibold text-emerald-700">Select</span>
                   </button>
